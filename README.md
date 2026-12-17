@@ -1,33 +1,348 @@
-# SingleLayerNeuralNetwork
-A personal Java project in which I experiment with creating single layer artificial neural networks
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="Single Layer Neural Network: a 2-2-2 sigmoid network trained by backpropagation, written from first principles in pure Java" width="100%">
+  </picture>
+</p>
 
-- This project is a neural network with an input layer, a hidden layer and an output layer.
+<p align="center">
+  <b>A tiny, readable neural network written from scratch in pure Java. No libraries, no magic.</b><br>
+  Pick the inputs, pick the outputs you want, and watch it learn one epoch at a time. 🧠⚡
+</p>
 
--- Visualizing the neural network
+<p align="center">
+  <img alt="Java 8+" src="https://img.shields.io/badge/Java-8%2B-ED8B00?logo=openjdk&logoColor=white">
+  <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-2ea44f">
+  <img alt="IntelliJ IDEA ready" src="https://img.shields.io/badge/IntelliJ_IDEA-ready-000000?logo=intellijidea&logoColor=white">
+</p>
 
-   Input 1 -->  o      o      o  <-- Output 1
+<p align="center">
+  <a href="#-quick-start">Quick start</a> •
+  <a href="#-using-the-program">Usage</a> •
+  <a href="#-example-run">Example</a> •
+  <a href="#-how-it-learns">How it learns</a> •
+  <a href="#-project-structure">Structure</a> •
+  <a href="#-customising">Customising</a>
+</p>
 
-   Input 2 -->  o      o      o  <-- Output 2
+---
 
+## 🧠 What is this?
 
-  >> To start the program, open the project in IntelliJ IDE and run the NeuralNetwork class.
+A personal Java project for experimenting with artificial neural networks. The network has an **input layer**, one **hidden layer** and an **output layer**, and it learns using **backpropagation** and **gradient descent**.
 
-  >> You will be presented with a configuration setup and each option will be shown to you one by one.
-  >> You will be asked for:
+You give it two input numbers and the two output numbers you'd like it to produce. It then adjusts its weights, epoch after epoch, until its outputs land close enough to your targets, and it reports every step so you can see the learning happen.
 
-    - Input 1 - This is the first input that the network will use
-    - Input 2 - This is the second input that the network will use
-    - Target output 1 - This is the number that the network will learn to achieve for output 1 of the network
-    - Target output 2 - This is the number that the network will learn to achieve for output 2 of the network
+## ✨ Features
 
-  >> Next you will be asked if you want to perform additional configuration
-  >> You will be asked for:
+- 🧮 **Built from scratch.** Every neuron, weight and derivative is plain Java you can read.
+- 🎛️ **Interactive setup.** Enter the inputs and targets, or just press Enter to accept the suggested values of the worked example.
+- 📈 **Watch it learn.** A live table prints one row per epoch: the outputs, the total error, the largest distance from a target and a progress bar.
+- 🔍 **Full detail on demand.** Switch the log to *full* to also see the hidden-layer outputs and all eight weights every epoch.
+- 🧾 **Clear results.** A summary table compares every output with its target, and a second table shows how each weight changed.
+- 🎨 **Looks good anywhere.** Colours and box-drawing characters are used where the console supports them, with plain ASCII as a fallback.
+- 🛡️ **Typo-friendly.** Type something that isn't a number and you're simply asked again.
+- 📦 **Zero dependencies.** All you need is a JDK.
 
-    - Learning rate - This is a multiplier value that can speed up or slow down the learning of the network
-    - Acceptable deviation - Learning will be considered successful if the actual output is greater than ( actual output - acceptable deviation ) and less than (actual output + acceptable deviation ).
-    - Epoch limit - The maximum number of iterations the network should attempt during learning. This is a failsafe and prevents infinite looping if the learning fails to reach a solution.
+## 🗺️ The network at a glance
 
-  >> Finally the network will run and data will be displayed for each epoch.
+<p align="center">
+  <img src="assets/network-architecture.svg" alt="Diagram of the 2-2-2 network: inputs x1 and x2 feed hidden neurons h1 and h2 through weights w1 to w4; the hidden neurons feed outputs o1 and o2 through weights w5 to w8; fixed biases b1 = 0.35 and b2 = 0.60 feed the hidden and output layers" width="92%">
+</p>
+<p align="center"><sub><b>Figure 1.</b> The 2–2–2 network with its starting weights. Solid arrows are the eight trainable weights; dashed arrows are the fixed biases. The input and target values shown are those of the worked example.</sub></p>
 
-  Thank you for trying my program! :)
+Every solid arrow is a **weight**, and the network learns by adjusting those eight weights. Each layer also adds a fixed **bias**. The starting values are:
 
+| Weight | Connects | Starting value |
+|---|---|---|
+| $w_1$, $w_2$ | $x_1$, $x_2$ → $h_1$ | `0.15`, `0.20` |
+| $w_3$, $w_4$ | $x_1$, $x_2$ → $h_2$ | `0.25`, `0.30` |
+| $w_5$, $w_6$ | $h_1$, $h_2$ → $o_1$ | `0.40`, `0.45` |
+| $w_7$, $w_8$ | $h_1$, $h_2$ → $o_2$ | `0.50`, `0.55` |
+| $b_1$ / $b_2$ | hidden layer / output layer | `0.35` / `0.60` |
+
+## 🚀 Quick start
+
+### ✅ Prerequisites
+
+- ☕ **JDK 8 or newer.** Run `java -version` to check.
+
+### ▶️ Option 1: IntelliJ IDEA
+
+1. Open the project folder in IntelliJ IDEA.
+2. Open `src/.../app/NeuralNetworkApp.java`.
+3. Click the green ▶️ next to `main` (or use the ready-made **NeuralNetworkApp** run configuration).
+
+### 📦 Option 2: Run the ready-made JAR
+
+```bash
+java -jar out/artifacts/SingleLayerNeuralNetwork_jar/SingleLayerNeuralNetwork.jar
+```
+
+### 🛠️ Option 3: Compile it yourself
+
+**macOS / Linux / Git Bash**
+
+```bash
+javac -d build $(find src -name "*.java")
+java -cp build com.brianlukonsolo.singlelayer_neural_network.app.NeuralNetworkApp
+```
+
+**Windows PowerShell**
+
+```powershell
+javac -d build (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp build com.brianlukonsolo.singlelayer_neural_network.app.NeuralNetworkApp
+```
+
+### 🎨 Command-line options
+
+| Option | What it does |
+|---|---|
+| `--color` | Always use colours. |
+| `--no-color` | Never use colours. Setting the `NO_COLOR` environment variable does the same. |
+| `--ascii` | Draw tables with plain ASCII characters (`+ - \|`) only. |
+| `--help` | Show the options and exit. |
+
+Without options, the program works it out by itself: colours are switched on in IntelliJ IDEA and in terminals that support them, and box-drawing characters are used whenever the console's character set has them.
+
+## 🎮 Using the program
+
+The program asks a few questions, one at a time. Any number works, whole or decimal. Each question shows a suggested answer in `[brackets]`; **press Enter to accept it**. Pressing Enter at every question runs the worked example.
+
+| # | You're asked for | What it means | Suggested |
+|---|---|---|---|
+| 1 | **Input x1** | The first value fed into the network | `0.05` |
+| 2 | **Input x2** | The second value fed into the network | `0.1` |
+| 3 | **Target for o1** | The value output 1 should learn to produce | `0.01` |
+| 4 | **Target for o2** | The value output 2 should learn to produce | `0.99` |
+| 5 | **Change training settings?** | `y` to fine-tune training, `n` (or Enter) to keep the defaults | `n` |
+
+> [!TIP]
+> ⌨️ You can also type several answers on one line, separated by spaces, such as `0.05 0.1 0.01 0.99`.
+
+### ⚙️ Training settings
+
+Answer `y` at step 5 to fine-tune training:
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Learning rate** $\eta$ | `40.5` | How big a step each weight takes per epoch. Bigger usually means faster, but it can overshoot. |
+| **Acceptable deviation** | `0.01` | Training succeeds when **every** output is within ± this amount of its **target**. |
+| **Epoch limit** | `10000` | A safety net: the maximum number of epochs before the network gives up. |
+| **Log detail** | `1` | `1` = one table row per epoch; `2` = full detail, including the hidden-layer outputs and every weight. |
+
+Finally, press **Enter** ⏎ and watch it train! 🏋️
+
+> [!TIP]
+> 🎯 **Keep your targets between 0 and 1.** Every neuron uses the sigmoid function, so outputs always stay strictly between 0 and 1. If you choose a target outside that range, the program warns you, and the network gets as close as it can before hitting the epoch limit.
+
+## 📺 Example run
+
+The worked example, with the suggested answers and the default settings:
+
+<p align="center">
+  <img src="assets/terminal-demo.png" alt="Screenshot of a full run in a terminal: the title box, the network summary, the configuration questions, a training table with a progress bar per epoch, the result table and the learned weights" width="720">
+</p>
+<p align="center"><sub><b>Figure 2.</b> A complete run in a terminal. Rows for epochs 6 to 61 are left out of the screenshot to keep it short; the program prints every epoch.</sub></p>
+
+<details>
+<summary>📄 <b>Show the same run as text</b></summary>
+
+```text
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  SINGLE LAYER NEURAL NETWORK                                       v2.0  │
+  │  Backpropagation from scratch, in pure Java                              │
+  │  by Brian Lukonsolo                                                      │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  NETWORK ────────────────────────────────────────────────────────────────────
+
+  Architecture            2 inputs → 2 hidden → 2 outputs  (fully connected)
+  Activation              logistic sigmoid  1 / (1 + e^-z)
+  Trainable weights       8
+  Biases (fixed)          hidden 0.35 · output 0.6
+
+  CONFIGURATION ──────────────────────────────────────────────────────────────
+
+  Press Enter to accept the suggested value in [brackets].
+  Targets must lie strictly between 0 and 1.
+
+  » Input x1                            [0.05]    0.05
+  » Input x2                            [0.1]     0.10
+  » Target for o1                       [0.01]    0.01
+  » Target for o2                       [0.99]    0.99
+  » Change training settings?           [y/N]
+
+  SETUP ──────────────────────────────────────────────────────────────────────
+
+  Inputs                  x = [0.05, 0.1]
+  Targets                 t = [0.01, 0.99]
+  Learning rate           40.5
+  Acceptable deviation    ±0.01
+  Epoch limit             10000
+  Log detail              table
+
+  Press Enter to start training...
+
+  TRAINING ───────────────────────────────────────────────────────────────────
+
+  ┌───────┬──────────┬──────────┬─────────────┬───────────┬────────────────┐
+  │ Epoch │       o1 │       o2 │ Total error │ Max |o-t| │ Progress       │
+  ├───────┼──────────┼──────────┼─────────────┼───────────┼────────────────┤
+  │     0 │ 0.751365 │ 0.772928 │  2.9837e-01 │  0.741365 │ ░░░░░░░░░░░░░░ │
+  │     1 │ 0.054162 │ 0.910064 │  4.1700e-03 │  0.079936 │ ███████░░░░░░░ │
+  │     2 │ 0.050809 │ 0.924343 │  2.9881e-03 │  0.065657 │ ████████░░░░░░ │
+  │     3 │ 0.048053 │ 0.933118 │  2.3418e-03 │  0.056882 │ ████████░░░░░░ │
+  │     4 │ 0.045733 │ 0.939262 │  1.9256e-03 │  0.050738 │ █████████░░░░░ │
+  │     5 │ 0.043744 │ 0.943888 │  1.6325e-03 │  0.046112 │ █████████░░░░░ │
+  │     : │        : │        : │           : │         : │ 56 not shown   │
+  │    62 │ 0.019814 │ 0.979523 │  1.0303e-04 │  0.010477 │ █████████████░ │
+  │    63 │ 0.019700 │ 0.979650 │  1.0061e-04 │  0.010350 │ █████████████░ │
+  │    64 │ 0.019590 │ 0.979774 │  9.8267e-05 │  0.010226 │ █████████████░ │
+  │    65 │ 0.019481 │ 0.979895 │  9.6005e-05 │  0.010105 │ █████████████░ │
+  │    66 │ 0.019375 │ 0.980013 │  9.3820e-05 │  0.009987 │ ██████████████ │
+  └───────┴──────────┴──────────┴─────────────┴───────────┴────────────────┘
+
+  RESULT ─────────────────────────────────────────────────────────────────────
+
+  ■ Trained successfully in 66 epochs  ·  24 ms
+
+  ┌────────┬──────────┬──────────┬───────────┬────────┐
+  │ Output │   Target │   Actual │ Deviation │ Status │
+  ├────────┼──────────┼──────────┼───────────┼────────┤
+  │ o1     │ 0.010000 │ 0.019375 │ +0.009375 │ within │
+  │ o2     │ 0.990000 │ 0.980013 │ -0.009987 │ within │
+  └────────┴──────────┴──────────┴───────────┴────────┘
+
+  Total error             E = 9.3820e-05
+  Tolerance               ±0.01  (every output must be this close to its target)
+
+  LEARNED WEIGHTS ────────────────────────────────────────────────────────────
+
+  ┌────────┬────────────┬──────────┬───────────┬───────────┐
+  │ Weight │ Connection │    Start │     Final │    Change │
+  ├────────┼────────────┼──────────┼───────────┼───────────┤
+  │ w1     │ x1 → h1    │ 0.150000 │  0.243027 │ +0.093027 │
+  │ w2     │ x2 → h1    │ 0.200000 │  0.386054 │ +0.186054 │
+  │ w3     │ x1 → h2    │ 0.250000 │  0.341398 │ +0.091398 │
+  │ w4     │ x2 → h2    │ 0.300000 │  0.482796 │ +0.182796 │
+  │ w5     │ h1 → o1    │ 0.400000 │ -3.778665 │ -4.178665 │
+  │ w6     │ h2 → o1    │ 0.450000 │ -3.753930 │ -4.203930 │
+  │ w7     │ h1 → o2    │ 0.500000 │  2.709230 │ +2.209230 │
+  │ w8     │ h2 → o2    │ 0.550000 │  2.772397 │ +2.222397 │
+  └────────┴────────────┴──────────┴───────────┴───────────┘
+```
+
+</details>
+
+🎉 Both outputs are now within `0.01` of their targets (`0.01` and `0.99`).
+
+## 🔬 How it learns
+
+Every **epoch** runs one round of the classic backpropagation recipe.
+
+**1. ➡️ Forward pass.** Each neuron adds up its weighted inputs plus its layer's bias, then squashes the total with the logistic sigmoid:
+
+```math
+h_j = \sigma\Big(\sum_i w_{ji}\,x_i + b_1\Big), \qquad
+o_k = \sigma\Big(\sum_j w_{kj}\,h_j + b_2\Big), \qquad
+\sigma(z) = \frac{1}{1 + e^{-z}}
+```
+
+**2. 📏 Measure the error.** The total error sums the squared distance of every output from its target:
+
+```math
+E = \sum_k \tfrac{1}{2}\,(t_k - o_k)^2
+```
+
+**3. ⬅️ Backpropagate.** Work out each neuron's share of the blame, its *delta* $\delta$. The hidden deltas use the output weights as they were *before* this epoch's update:
+
+```math
+\delta_k = (o_k - t_k)\,o_k\,(1 - o_k), \qquad
+\delta_j = \Big(\sum_k \delta_k\,w_{kj}\Big)\,h_j\,(1 - h_j)
+```
+
+**4. 🔧 Update the weights.** Nudge every weight downhill, scaled by the learning rate $\eta$:
+
+```math
+w_{kj} \leftarrow w_{kj} - \eta\,\delta_k\,h_j, \qquad
+w_{ji} \leftarrow w_{ji} - \eta\,\delta_j\,x_i
+```
+
+**5. 🔁 Repeat** until every output is within the acceptable deviation, $|o_k - t_k| < 0.01$, or the epoch limit is reached.
+
+> [!NOTE]
+> 🔒 As in the worked example this project is based on, the biases stay fixed. Only the eight weights learn.
+
+<p align="center">
+  <img src="assets/training-error.svg" alt="Log-log plot of the largest deviation from the targets against the epoch, for learning rates 40.5 and 0.5. Both fall below the 0.01 tolerance line: the first at epoch 66, the second at epoch 5,500." width="88%">
+</p>
+<p align="center"><sub><b>Figure 3.</b> How quickly the outputs approach their targets on the worked example. With the default learning rate (η = 40.5) the network reaches the tolerance in 66 epochs; with the tutorial's η = 0.5 it takes 5,500. Data produced by this program.</sub></p>
+
+## 📁 Project structure
+
+```text
+SingleLayerNeuralNetwork/
+├── 🖼️ assets/
+│   ├── banner-light.svg / banner-dark.svg   The header of this README
+│   ├── logo.svg                    Square project logo
+│   ├── network-architecture.svg    Figure 1
+│   ├── terminal-demo.png           Figure 2
+│   └── training-error.svg          Figure 3
+├── 📦 out/artifacts/SingleLayerNeuralNetwork_jar/
+│   └── SingleLayerNeuralNetwork.jar    Ready-to-run JAR
+└── 📂 src/com/brianlukonsolo/singlelayer_neural_network/
+    ├── 🎮 app/
+    │   ├── NeuralNetworkApp.java   main(): asks the questions, trains, prints the results
+    │   ├── ConsoleInput.java       Questions with suggested answers; asks again after a typo
+    │   ├── ConsoleReporter.java    The title, section headings, setup, result and weights
+    │   ├── TrainingLog.java        The live per-epoch table (or full detail)
+    │   ├── TextTable.java          Draws bordered tables
+    │   ├── Terminal.java           Detects colour and character support; styles text
+    │   └── Numbers.java            Reading and formatting numbers
+    ├── 🧠 model/
+    │   ├── NeuralNetwork.java      Forward pass and backpropagation
+    │   ├── Layer.java              A column of neurons
+    │   ├── Neuron.java             Weights, bias, output and delta
+    │   └── Sigmoid.java            The activation function and its derivative
+    └── 🏋️ training/
+        ├── Trainer.java            The epoch loop and stopping rules
+        ├── TrainingSettings.java   Learning rate, deviation and epoch limit (with defaults)
+        ├── TrainingResult.java     How a training run ended
+        └── TrainingListener.java   A hook for watching progress, epoch by epoch
+```
+
+The three packages each have one job: 🧠 `model` does the maths, 🏋️ `training` runs the loop, and 🎮 `app` talks to you. None of the maths prints anything, so it's easy to reuse or test on its own.
+
+## 🧩 Customising
+
+| I want to… | Do this |
+|---|---|
+| Change the starting weights or biases | Edit the constants at the top of `NeuralNetworkApp.java` |
+| Add an input | Add a weight (a column) to every row of `HIDDEN_LAYER_WEIGHTS` |
+| Add a hidden neuron | Add a row to `HIDDEN_LAYER_WEIGHTS` and a column to every row of `OUTPUT_LAYER_WEIGHTS` |
+| Add an output | Add a row to `OUTPUT_LAYER_WEIGHTS` |
+| Change the default learning rate, deviation or epoch limit | Edit the `DEFAULT_…` constants in `TrainingSettings.java` |
+| *(after resizing)* | Nothing else! The app asks for as many inputs and targets as the network has, the tables grow to match, and a size mismatch is reported with a clear message. |
+| Change the suggested answers | Edit `SUGGESTED_INPUTS` and `SUGGESTED_TARGETS` in `NeuralNetworkApp.java` |
+| Train without printing every epoch | Pass `TrainingListener.SILENT` to the `Trainer` |
+| Change what each epoch prints | Edit `TrainingLog.java` |
+| Change the colours or table characters | Edit `Terminal.java` |
+
+## ⚠️ Good to know
+
+- 🎯 **Targets must be strictly between 0 and 1**, because of the sigmoid.
+- 1️⃣ **It learns one example.** This is a hands-on demo of backpropagation (one set of inputs mapped to one set of outputs), not a general-purpose machine-learning library.
+- 🏎️ **The default learning rate is big on purpose.** In the example above, `40.5` reaches the targets in 66 epochs, while `0.5` takes 5,500 (Figure 3). On other problems a large rate can overshoot, so experiment!
+- 🖨️ **Every epoch gets a row.** Slow runs produce long tables; *full* log detail prints six lines per epoch.
+
+## 🙌 Credits
+
+The starting weights, biases and example values follow Matt Mazur's excellent [A Step by Step Backpropagation Example](https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/). Read it alongside this code to check every number by hand. ✍️
+
+## 👤 Author
+
+**Brian Lukonsolo** · [@brianlukonsolo](https://github.com/brianlukonsolo)
+
+Thank you for trying my program! 😊

@@ -337,15 +337,15 @@
       </list>
     </option>
   </component>
-  <component name="RunManager" selected="Application.NeuralNetwork">
-    <configuration default="false" name="NeuralNetwork" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Application.NeuralNetworkApp">
+    <configuration default="false" name="NeuralNetworkApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <extension name="coverage" enabled="false" merge="false" sample_coverage="true" runner="idea">
         <pattern>
-          <option name="PATTERN" value="com.brianlukonsolo.singlelayer_neural_network.NeuralNetwork.*" />
+          <option name="PATTERN" value="com.brianlukonsolo.singlelayer_neural_network.app.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="MAIN_CLASS_NAME" value="com.brianlukonsolo.singlelayer_neural_network.NeuralNetwork.NeuralNetwork" />
+      <option name="MAIN_CLASS_NAME" value="com.brianlukonsolo.singlelayer_neural_network.app.NeuralNetworkApp" />
       <option name="VM_PARAMETERS" />
       <option name="PROGRAM_PARAMETERS" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
@@ -563,11 +563,11 @@
       <method />
     </configuration>
     <list size="1">
-      <item index="0" class="java.lang.String" itemvalue="Application.NeuralNetwork" />
+      <item index="0" class="java.lang.String" itemvalue="Application.NeuralNetworkApp" />
     </list>
     <recent_temporary>
       <list size="1">
-        <item index="0" class="java.lang.String" itemvalue="Application.NeuralNetwork" />
+        <item index="0" class="java.lang.String" itemvalue="Application.NeuralNetworkApp" />
       </list>
     </recent_temporary>
   </component>
