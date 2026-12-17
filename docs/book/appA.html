@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix A: Symbol translator | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Appendix A: Symbol translator | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html" aria-current="page"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page back back" id="top" data-page="appA">
+  <header class="chead"><div class="big">A</div><div class="label">Appendix A</div><h2>Symbol translator</h2><div class="crule"></div></header>
+  <p><span class="ix" id="ix51"></span>Most books and articles about neural networks use compact mathematical symbols. This table translates each one into the words and algebra used in this book, and into the name used in the program's code.</p>
+  <div class="tw"><table class="small split">
+    <thead><tr><th style="width:21%">Textbook symbol</th><th style="width:22%">Say it as</th><th style="width:31%">In this book</th><th>In the Java code</th></tr></thead>
+    <tr><td><i>σ</i>(<i>z</i>)</td><td>"sigma of z"</td><td><span class="q">sigmoid</span>(<i>z</i>) = 1 / (1 + <i>e</i><sup>−<i>z</i></sup>)</td><td><code>Sigmoid.apply(z)</code></td></tr>
+    <tr><td><i>σ</i>′(<i>z</i>), <i>f</i>′(<i>z</i>)</td><td>"the derivative of sigma"</td><td>slope of the sigmoid = <i>y</i> × (1 − <i>y</i>)</td><td><code>derivativeFromOutput</code></td></tr>
+    <tr><td><i>z</i>, net</td><td>"net input"</td><td>the total, e.g. <span class="q">total</span><sub><i>h</i>1</sub></td><td><code>weightedSum</code></td></tr>
+    <tr><td><i>y</i>, <i>a</i>, out</td><td>"activation"</td><td>the output, e.g. <i>h</i><sub>1</sub>, <i>o</i><sub>1</sub></td><td><code>getOutput()</code></td></tr>
+    <tr><td>Σ<sub><i>i</i></sub> <i>w<sub>i</sub> x<sub>i</sub></i></td><td>"sum over i of w i x i"</td><td>written out: <i>w</i><sub>1</sub> × <i>x</i><sub>1</sub> + <i>w</i><sub>2</sub> × <i>x</i><sub>2</sub></td><td>a <code>for</code> loop with <code>+=</code></td></tr>
+    <tr><td><i>w<sub>ji</sub></i>, <i>w<sub>kj</sub></i></td><td>"the weight from i to j"</td><td><i>w</i><sub>1</sub> … <i>w</i><sub>8</sub>, numbered as in Figure 1.1</td><td><code>weights[i]</code></td></tr>
+    <tr><td><i>E</i>, <i>L</i>, <i>J</i>, <i>C</i></td><td>"error", "loss", "cost"</td><td>total error <i>E</i></td><td><code>totalError</code></td></tr>
+    <tr><td>½ (<i>t</i> − <i>o</i>)²</td><td>"half t minus o squared"</td><td>0.5 × (<i>t</i> − <i>o</i>) × (<i>t</i> − <i>o</i>)</td><td><code>0.5 * difference * difference</code></td></tr>
+    <tr><td><i>δ</i>, <i>δ<sub>j</sub></i></td><td>"delta"</td><td><span class="q">blame</span><sub><i>h</i>1</sub> (the blame of a neuron)</td><td><code>delta</code>, <code>getDelta()</code></td></tr>
+    <tr><td>∂<i>E</i> / ∂<i>w</i></td><td>"partial E by partial w"</td><td>slope for <i>w</i> = blame × incoming value</td><td><code>delta * inputs[i]</code></td></tr>
+    <tr><td>∇<i>E</i></td><td>"the gradient of E"</td><td>the list of slopes for every weight</td><td>(not stored as one list)</td></tr>
+    <tr><td><i>η</i>, <i>α</i></td><td>"eta", "alpha"</td><td><span class="q">rate</span>, the learning rate</td><td><code>learningRate</code></td></tr>
+    <tr><td><i>w</i> ← <i>w</i> − <i>η</i> ∂<i>E</i>/∂<i>w</i></td><td>"w becomes w minus…"</td><td>new <i>w</i> = <i>w</i> − <span class="q">rate</span> × blame × incoming value</td><td><code>weights[i] -= learningRate * delta * inputs[i]</code></td></tr>
+    <tr><td>|<i>o</i> − <i>t</i>|</td><td>"the absolute value of o minus t"</td><td>the distance between <i>o</i> and <i>t</i></td><td><code>Math.abs(o - t)</code></td></tr>
+    <tr><td><i>ε</i></td><td>"epsilon"</td><td>acceptable deviation (0.01)</td><td><code>acceptableDeviation</code></td></tr>
+    <tr><td>exp(−<i>z</i>), <i>e</i><sup>−<i>z</i></sup></td><td>"e to the minus z"</td><td>1 ÷ <i>e</i><sup><i>z</i></sup></td><td><code>Math.exp(-z)</code></td></tr>
+    <tr><td><i>b</i>, <i>θ</i></td><td>"bias", "threshold"</td><td><i>b</i><sub>1</sub>, <i>b</i><sub>2</sub></td><td><code>bias</code></td></tr>
+  </table></div>
+  <div class="key"><div class="box-title">The chain rule in symbols</div>
+    <p><span class="ix" id="ix52"></span>Textbooks write the slope for <i>w</i><sub>5</sub> as ∂<i>E</i>/∂<i>w</i><sub>5</sub> = ∂<i>E</i>/∂<i>o</i><sub>1</sub> × ∂<i>o</i><sub>1</sub>/∂net<sub><i>o</i>1</sub> × ∂net<sub><i>o</i>1</sub>/∂<i>w</i><sub>5</sub>. In this book, that is the three-step chain from <a class="xref" href="ch6.html">Chapter 6</a>: (<i>o</i><sub>1</sub> − <i>t</i><sub>1</sub>) × <i>o</i><sub>1</sub> × (1 − <i>o</i><sub>1</sub>) × <i>h</i><sub>1</sub>.</p></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="answers.html"><span class="dir">Previous</span>Answers to the exercises</a><a class="next" href="appB.html"><span class="dir">Next</span>Appendix B: Glossary</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

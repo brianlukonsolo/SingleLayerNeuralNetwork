@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Meet the program | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Chapter 2: Meet the program | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html" aria-current="page"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page chapter chapter" id="top" data-page="ch2">
+  <header class="chead"><div class="big">2</div><div class="label">Chapter 2</div><h2>Meet the program</h2><div class="crule"></div></header>
+  <div class="goals"><div class="label">In this chapter</div>
+    <ul><li>How to run the program and answer its questions.</li><li>What every part of its output means.</li></ul></div>
+
+  <h3>Running it</h3>
+  <p><span class="ix" id="ix17"></span>You need Java 8 or newer. From the project folder, run the ready-made program:</p>
+  <pre class="code">java -jar out/artifacts/SingleLayerNeuralNetwork_jar/SingleLayerNeuralNetwork.jar</pre>
+  <p>The program asks for the inputs, the targets, and whether you want to change the training settings. Each question shows a suggested answer in [brackets]; <b>press Enter to accept it</b>. Pressing Enter at every question runs the example used throughout this book.</p>
+
+  <div class="side">
+    <figure>
+      <img src="../web/img/terminal-demo.png" loading="lazy" decoding="async" alt="A complete run of the program">
+      <div class="caption"><b>Figure 2.1</b> A complete run. Rows for epochs 6 to 61 are left out of the picture.</div>
+    </figure>
+    <div>
+      <h4>Reading the output, from the top</h4>
+      <p><span class="ix" id="ix18"></span><b>Network</b> describes the network: 2 inputs, 2 hidden neurons, 2 outputs, the sigmoid function, 8 weights and the two biases.</p>
+      <p><b>Configuration</b> is where you answer the questions.</p>
+      <p><b>Setup</b> repeats your answers and the training settings: the learning rate (<a class="xref" href="ch10.html">Chapter 10</a>), <span class="ix" id="ix19"></span>the acceptable deviation (how close is "close enough") and <span class="ix" id="ix20"></span>the epoch limit (when to give up).</p>
+      <p><b>Training</b> prints one row per epoch:</p>
+      <ul class="small">
+        <li><b>o1, o2</b>: the outputs after that epoch.</li>
+        <li><b>Total error</b>: one number for how wrong the outputs are (<a class="xref" href="ch5.html">Chapter 5</a>). <span class="ix" id="ix21"></span>It is written in scientific notation: <code>2.9837e-01</code> means 2.9837 × 10<sup>−1</sup> = 0.29837.</li>
+        <li><b>Max |o-t|</b>: the largest distance between an output and its target. Training stops when this drops below the acceptable deviation.</li>
+        <li><b>Progress</b>: a bar that fills as that distance shrinks towards the acceptable deviation.</li>
+      </ul>
+      <p><b>Result</b> compares each output with its target.</p>
+      <p><b>Learned weights</b> lists every weight's starting value, final value and change.</p>
+    </div>
+  </div>
+
+  <h3>Seeing every number</h3>
+  <p>Answer <code>y</code> to "Change training settings?" <span class="ix" id="ix22"></span>and choose log detail <code>2</code> (full). Each epoch then shows the hidden outputs <i>h</i><sub>1</sub> and <i>h</i><sub>2</sub> and all eight weights as well. You will use this to check your hand calculations.</p>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">2.1</span>Run the program and press Enter at every question. How many epochs does training take? What is <i>o</i><sub>1</sub> at the end?</li>
+    <li><span class="n">2.2</span>Run it again with targets 0.2 and 0.8 (and the suggested inputs). How many epochs does it take now?</li>
+    <li><span class="n">2.3</span>What is <code>9.3820e-05</code> as an ordinary decimal?</li>
+  </ol></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="ch1.html"><span class="dir">Previous</span>Chapter 1: The big picture</a><a class="next" href="ch3.html"><span class="dir">Next</span>Chapter 3: The sigmoid function</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

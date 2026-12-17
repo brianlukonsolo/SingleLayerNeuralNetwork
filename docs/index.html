@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Networks from Scratch: a hands-on course in plain algebra</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Neural Networks from Scratch: a hands-on course in plain algebra">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="web/site.js" defer></script>
+<script src="web/network.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  
+  <a class="bar-title" href="index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="playground.html">Live network</a>
+    <a href="neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame">
+
+<main id="main">
+<section class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-text">
+    <p class="kicker">A hands-on course in plain algebra</p>
+    <h1>Neural Networks<br>from Scratch</h1>
+    <p class="hero-sub">Learn how a neural network learns, one multiplication at a time, with nothing more than school algebra and a calculator.</p>
+    <p class="hero-actions"><a class="btn btn-light" href="book/howto.html">Start reading</a>
+      <a class="btn btn-line" href="playground.html">Open the live network</a></p>
+    <p class="hero-meta">Created by Brian Lukonsolo. First edition. Also available as a <a href="neural-network-course.pdf">PDF e-book</a>.</p>
+  </div>
+  <figure class="hero-net">
+    <img class="hero-fallback" src="web/img/cover-art.svg" alt="The 2-2-2 network with its starting weights">
+    <svg id="hero-net" role="img" hidden></svg>
+    <figcaption id="hero-caption" hidden></figcaption>
+    <p class="hero-replay" hidden><button class="btn-text" type="button" id="hero-replay">Train it again</button></p>
+  </figure>
+</section>
+<section class="home-contents" id="contents"><h2>Contents</h2>
+<a class="crow fm" href="book/howto.html"><span class="ct">How to use this book</span><span class="cd">What you need, and how to read the maths</span></a>
+<div class="cpart" id="part1"><div class="cpart-head"><p class="cpart-label">Part I</p><h3>Getting started</h3><p class="cpart-blurb">What a neural network is, the names we give its parts, and how to run the program that this book is built around.</p></div><div class="cpart-list"><a class="crow" href="book/ch1.html"><span class="cn">1</span><span class="ct">The big picture</span><span class="cd">Neurons, weights, biases and layers</span></a><a class="crow" href="book/ch2.html"><span class="cn">2</span><span class="ct">Meet the program</span><span class="cd">Running it and reading its output</span></a></div></div>
+<div class="cpart" id="part2"><div class="cpart-head"><p class="cpart-label">Part II</p><h3>Running the network forwards</h3><p class="cpart-blurb">How the network turns its inputs into outputs, and how we measure how wrong those outputs are. By the end of this part you will have worked out the network's first answer by hand.</p></div><div class="cpart-list"><a class="crow" href="book/ch3.html"><span class="cn">3</span><span class="ct">The sigmoid function</span><span class="cd">Squashing any number into 0 to 1</span></a><a class="crow" href="book/ch4.html"><span class="cn">4</span><span class="ct">The forward pass</span><span class="cd">From inputs to outputs, by hand</span></a><a class="crow" href="book/ch5.html"><span class="cn">5</span><span class="ct">Measuring the error</span><span class="cd">One number for "how wrong"</span></a></div></div>
+<div class="cpart" id="part3"><div class="cpart-head"><p class="cpart-label">Part III</p><h3>Learning by backpropagation</h3><p class="cpart-blurb">How the network works out which way to move each weight, and by how much. By the end of this part you will have done a complete epoch of learning by hand and checked it against the program.</p></div><div class="cpart-list"><a class="crow" href="book/ch6.html"><span class="cn">6</span><span class="ct">Slopes</span><span class="cd">How a small change ripples through</span></a><a class="crow" href="book/ch7.html"><span class="cn">7</span><span class="ct">Blame for the output neurons</span><span class="cd">Who is responsible for the error?</span></a><a class="crow" href="book/ch8.html"><span class="cn">8</span><span class="ct">Blame for the hidden neurons</span><span class="cd">Passing the blame backwards</span></a><a class="crow" href="book/ch9.html"><span class="cn">9</span><span class="ct">Updating the weights</span><span class="cd">One rule for all eight weights</span></a><a class="crow" href="book/ch10.html"><span class="cn">10</span><span class="ct">The training loop</span><span class="cd">Epochs, stopping and the learning rate</span></a></div></div>
+<div class="cpart" id="part4"><div class="cpart-head"><p class="cpart-label">Part IV</p><h3>Putting it together</h3><p class="cpart-blurb">Where every formula lives in the Java code, and projects to take you further.</p></div><div class="cpart-list"><a class="crow" href="book/ch11.html"><span class="cn">11</span><span class="ct">From algebra to Java</span><span class="cd">Where each formula lives in the code</span></a><a class="crow" href="book/ch12.html"><span class="cn">12</span><span class="ct">Projects</span><span class="cd">Experiments to try on your own</span></a></div></div>
+<div class="cpart"><div class="cpart-head"><p class="cpart-label">At the back</p><h3>Answers and reference</h3><p class="cpart-blurb">Worked answers to every exercise, a translator from textbook symbols, a glossary, a formula sheet and an index.</p></div><div class="cpart-list"><a class="crow" href="book/answers.html"><span class="cn"></span><span class="ct">Answers to the exercises</span><span class="cd"></span></a><a class="crow" href="book/appA.html"><span class="cn">A</span><span class="ct">Symbol translator</span><span class="cd">Textbook symbols in plain words</span></a><a class="crow" href="book/appB.html"><span class="cn">B</span><span class="ct">Glossary</span><span class="cd">Every term in one place</span></a><a class="crow" href="book/appC.html"><span class="cn">C</span><span class="ct">Formula sheet</span><span class="cd">One epoch on one page</span></a><a class="crow" href="book/terms.html"><span class="cn"></span><span class="ct">Index</span><span class="cd"></span></a></div></div>
+</section>
+<section class="about" id="about"><h2>About this book</h2><p><b>Neural Networks from Scratch: A Hands-On Course in Plain Algebra</b><br>First edition, December 2026</p><p>Copyright © 2026 Brian Lukonsolo. All rights reserved.</p><p>This book accompanies version 2.0 of the Single Layer Neural Network program. Its source code is available at <a class="ext" href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">github.com/brianlukonsolo/SingleLayerNeuralNetwork</a>.</p><p>The worked example uses the starting values from Matt Mazur's <i>A Step by Step Backpropagation Example</i> (2015).</p><p>The information in this book is provided as is, without warranty of any kind. Every care has been taken in its preparation, but the author accepts no liability for errors or omissions, or for any loss arising from the use of the information in this book or of the program it describes.</p><p>Written for version 2.0 of the Single Layer Neural Network program.</p></section>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

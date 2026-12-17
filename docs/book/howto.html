@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use this book | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="How to use this book | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html" aria-current="page"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page front front" id="top" data-page="howto">
+  <header class="chead"><div class="label">Before you start</div><h2>How to use this book</h2><div class="crule"></div></header>
+
+  <p>This book teaches you exactly how a small neural network learns. There is no hand-waving: you will compute every number yourself and check it against the program. Most books write this subject in dense symbols such as σ, Σ, δ, η and ∂. This one doesn't. Every formula is written in ordinary algebra, with words where words are clearer. If you later read a textbook, <a href="appA.html"><b>Appendix A</b></a> translates its symbols into the language used here.</p>
+
+  <h3>What you need</h3>
+  <ul>
+    <li><b>School algebra.</b> Adding, multiplying, brackets, and substituting numbers into a formula.</li>
+    <li><b>A calculator with an <code>e<sup>x</sup></code> key</b>, <span class="ix" id="ix1"></span>or a spreadsheet, where <code>=EXP(-0.3775)</code> computes <i>e</i><sup>−0.3775</sup>.</li>
+    <li><b>The program</b>, to check your answers. <a class="xref" href="ch2.html">Chapter 2</a> shows you how to run it.</li>
+    <li><b>About six hours</b>, spread across the 12 chapters. Most chapters end with exercises; the answers are at the back of the book.</li>
+  </ul>
+
+  <h3>How this book is organised</h3>
+  <p><b>Part I</b> introduces the network and the program. <b>Part II</b> follows the numbers forwards, from the inputs to the outputs and the error. <b>Part III</b> is the heart of the book: it works backwards from the error to find how every weight should change, and ends with a full epoch of learning done by hand. <b>Part IV</b> connects the algebra to the Java code and suggests projects to try. At the back you will find the answers to the exercises, a symbol translator, a glossary, a formula sheet and an index.</p>
+
+  <div class="key">
+    <div class="box-title">Keep your digits</div>
+    <p><span class="ix" id="ix2"></span>The pages show results rounded to 7 decimal places. Keep the full value on your calculator or in a spreadsheet cell, and round only at the end; otherwise your last digits may differ from the program's.</p>
+  </div>
+
+  <h3>The boxes in this book</h3>
+  <div class="boxrow">
+    <div class="key"><div class="box-title">Key idea</div><p>The one thing to remember from a section.</p></div>
+    <div class="try"><div class="box-title">Try it</div><p>Exercises for you. Answers are at the back of the book.</p></div>
+    <div class="warn"><div class="box-title">Watch out</div><p>A common mistake, or a subtle point.</p></div>
+  </div>
+
+  <h3>How to read the maths</h3>
+  <p>Only a handful of conventions are used, and here they all are.</p>
+  <div class="tw"><table class="split">
+    <thead><tr><th style="width:34%">When you see</th><th>It means</th></tr></thead>
+    <tr><td><i>w</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>h</i><sub>1</sub>, <i>o</i><sub>2</sub></td><td>Names of numbers. The small number is just part of the name: <i>x</i><sub>1</sub> ("x one") and <i>x</i><sub>2</sub> ("x two") are two different values. It is not a power and not a multiplication.</td></tr>
+    <tr><td><i>w</i><sub>1</sub> × <i>x</i><sub>1</sub></td><td>Multiply. We always write the × sign, so nothing is hidden.</td></tr>
+    <tr><td>3<sup>2</sup>, (<i>t</i><sub>1</sub> − <i>o</i><sub>1</sub>)<sup>2</sup></td><td>Squared: the number times itself. (<i>t</i><sub>1</sub> − <i>o</i><sub>1</sub>)<sup>2</sup> = (<i>t</i><sub>1</sub> − <i>o</i><sub>1</sub>) × (<i>t</i><sub>1</sub> − <i>o</i><sub>1</sub>).</td></tr>
+    <tr><td><i>e</i></td><td><span class="ix" id="ix3"></span>A fixed number, about 2.71828, like π is about 3.14159. It turns up naturally whenever things grow or shrink smoothly.</td></tr>
+    <tr><td><i>e</i><sup>−<i>z</i></sup></td><td>"<i>e</i> to the power minus <i>z</i>", which equals 1 ÷ <i>e</i><sup><i>z</i></sup>. Your calculator's <code>e<sup>x</sup></code> key works it out: type −0.3775, then press <code>e<sup>x</sup></code>.</td></tr>
+    <tr><td><span class="q">sigmoid</span>(<i>z</i>)</td><td>A named formula (a <i>function</i>). Put a number in the brackets and the formula gives a number back, just like √9 gives 3. <a class="xref" href="ch3.html">Chapter 3</a> defines it.</td></tr>
+    <tr><td>new <i>w</i><sub>5</sub> = …</td><td>Work out the right-hand side with the current values, then replace the old <i>w</i><sub>5</sub> with the result.</td></tr>
+    <tr><td><span class="q">blame</span><sub><i>o</i>1</sub>, <span class="q">slope</span><sub><i>h</i>1</sub></td><td>Named quantities, written as words so they are easy to remember. The small label says which neuron they belong to.</td></tr>
+  </table></div>
+
+
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="../index.html"><span class="dir">Previous</span>Home</a><a class="next" href="ch1.html"><span class="dir">Next</span>Chapter 1: The big picture</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

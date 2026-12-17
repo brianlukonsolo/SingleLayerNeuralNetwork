@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12: Projects | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Chapter 12: Projects | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html" aria-current="page"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page chapter chapter" id="top" data-page="ch12">
+  <header class="chead"><div class="big">12</div><div class="label">Chapter 12</div><h2>Projects</h2><div class="crule"></div></header>
+  <p>You now understand every number the program prints. These open-ended projects use that knowledge. None needs more than a few lines of code, and most need none at all.</p>
+
+  <h3>Project 1 · A spreadsheet network</h3>
+  <p><span class="ix" id="ix49"></span>Build the whole network in a spreadsheet: one row per epoch, with columns for the eight weights, <i>h</i><sub>1</sub>, <i>h</i><sub>2</sub>, <i>o</i><sub>1</sub>, <i>o</i><sub>2</sub>, <i>E</i>, the four blames and the eight new weights. Copy the row down 100 times and compare it with the program's full log at learning rate 0.5. Then add a cell for the learning rate and watch the error column change as you edit it.</p>
+
+  <h3>Project 2 · Map the learning rate</h3>
+  <p>For targets 0.3 and 0.6, try learning rates from 1 to 1000 and record the number of epochs. Plot epochs against rate. Where is the sweet spot? Where does it start to zig-zag, and where does it get stuck?</p>
+  <aside class="live"><div class="box-title">Try it live</div><p>The <a href="../playground.html?t1=0.3&amp;t2=0.6">live network with targets 0.3 and 0.6</a> makes this quick: type each learning rate and read off the number of epochs.</p></aside>
+
+
+  <h3>Project 3 · A bigger network</h3>
+  <p>Add a third hidden neuron. In <code>NeuralNetworkApp.java</code>, add a row to <code>HIDDEN_LAYER_WEIGHTS</code> and a third number to each row of <code>OUTPUT_LAYER_WEIGHTS</code>. Write down the new formulas for <span class="q">total</span><sub><i>o</i>1</sub> and <span class="q">blame</span><sub><i>h</i>3</sub> in plain algebra. Does the bigger network learn in fewer epochs?</p>
+
+  <h3>Project 4 · Different starting weights</h3>
+  <p>Change all the starting weights to 0.5. Then try making <i>w</i><sub>5</sub> and <i>w</i><sub>6</sub> negative. Does training still succeed? Does it take longer? Use the blame formulas to explain what you see in the first epoch.</p>
+
+  <h3>Project 5 · Learnable biases</h3>
+  <p><span class="ix" id="ix50"></span>In this program, the biases never change. A bias is like a weight whose incoming value is always 1, so by the rule from <a class="xref" href="ch9.html">Chapter 9</a>: new bias = bias − <span class="q">rate</span> × blame × 1. Each neuron has its own blame, so each neuron would need its own bias. Change the program to learn biases too, and compare the epoch counts.</p>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="ch11.html"><span class="dir">Previous</span>Chapter 11: From algebra to Java</a><a class="next" href="answers.html"><span class="dir">Next</span>Answers to the exercises</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

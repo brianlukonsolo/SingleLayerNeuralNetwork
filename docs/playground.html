@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The live network | Neural Networks from Scratch</title>
+<meta name="description" content="The 2-2-2 network from Neural Networks from Scratch, training in your browser, one epoch at a time.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="The live network | Neural Networks from Scratch">
+<meta property="og:description" content="The 2-2-2 network from Neural Networks from Scratch, training in your browser, one epoch at a time.">
+<link rel="icon" href="web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="web/site.js" defer></script>
+<script src="web/network.js" defer></script>
+<script src="web/playground.js" defer></script>
+</head>
+<body class="playground">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="playground.html" aria-current="page">Live network</a>
+    <a href="neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="playground.html" aria-current="page"><span class="t">The live network</span></a>
+<a class="row bm" href="book/howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="book/ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="book/ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="book/ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="book/ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="book/ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="book/ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="book/ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="book/ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="book/ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="book/ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="book/ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="book/ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="book/answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="book/appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="book/appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="book/appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="book/terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<div class="pg-head">
+  <h1>The live network</h1>
+  <p>This is the program from the book, rewritten to run in your browser. It has the same network, starting weights and maths, so it gives the same numbers. Change the inputs, targets or learning rate, then play the training back one epoch at a time.</p>
+</div>
+
+<div class="pg">
+  <form class="pg-settings" id="settings" autocomplete="off" novalidate>
+    <fieldset>
+      <legend>The example to learn</legend>
+      <div class="pair">
+        <label>Input <i>x</i><sub>1</sub><input name="x1" type="number" step="any" inputmode="decimal"></label>
+        <label>Input <i>x</i><sub>2</sub><input name="x2" type="number" step="any" inputmode="decimal"></label>
+      </div>
+      <div class="pair">
+        <label>Target <i>t</i><sub>1</sub><input name="t1" type="number" step="any" inputmode="decimal"></label>
+        <label>Target <i>t</i><sub>2</sub><input name="t2" type="number" step="any" inputmode="decimal"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Training settings</legend>
+      <label>Learning rate<input name="rate" type="number" step="any" min="0" inputmode="decimal"></label>
+      <input class="rate-slider" name="rateSlider" type="range" min="-1" max="3" step="0.01" aria-label="Learning rate, on a ratio scale from 0.1 to 1000">
+      <div class="pair">
+        <label>Acceptable deviation<input name="dev" type="number" step="any" min="0" inputmode="decimal"></label>
+        <label>Epoch limit<input name="limit" type="number" step="1" min="1" max="50000" inputmode="numeric"></label>
+      </div>
+    </fieldset>
+    <p class="pg-warning" id="warning" role="alert" hidden></p>
+    <fieldset class="presets">
+      <legend>Runs from the book</legend>
+      <button type="button" data-preset="book">The worked example at rate 40.5 <span>Chapter 2</span></button>
+      <button type="button" data-preset="slow">The same at rate 0.5 <span>Chapters 9 and 10</span></button>
+      <button type="button" data-preset="zigzag">Overshooting at rate 100 <span>Chapter 10</span></button>
+      <button type="button" data-preset="stuck">Saturation at rate 1000 <span>Chapter 10</span></button>
+      <button type="button" data-preset="unreachable">A target the network can't reach <span>Exercise 10.2</span></button>
+    </fieldset>
+  </form>
+
+  <div class="pg-main">
+    <section class="pg-net" aria-label="The network">
+      <svg id="net"></svg>
+      <div class="player">
+        <div class="player-buttons">
+          <button type="button" id="go-first">Start</button>
+          <button type="button" id="go-prev">Back one</button>
+          <button type="button" id="play" class="play">Play</button>
+          <button type="button" id="go-next">Forward one</button>
+          <button type="button" id="go-last">End</button>
+        </div>
+        <label class="scrub"><span>Epoch <output id="epoch-now">0</output> of <span id="epoch-max">0</span></span>
+          <input type="range" id="scrub" min="0" max="0" value="0"></label>
+        <p class="pg-status" id="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="pg-chart">
+      <h2>How close the outputs are</h2>
+      <p class="note">The largest distance between an output and its target, epoch by epoch, on a ratio scale where each gridline is ten times the one below it. Training stops once it falls below the dashed line. Click the chart to jump to an epoch.</p>
+      <div class="chart-wrap"><svg id="chart" role="img"></svg><div class="chart-tip" id="chart-tip" hidden></div></div>
+    </section>
+
+    <section class="pg-work" aria-labelledby="work-title">
+      <h2 id="work-title">The next epoch, worked out</h2>
+      <p class="note" id="work-note"></p>
+      <div id="work"></div>
+    </section>
+
+    <section class="pg-weights">
+      <h2>The weights</h2>
+      <div class="tw"><table id="weights"></table></div>
+    </section>
+
+    <details class="pg-log">
+      <summary>Training log</summary>
+      <p class="note">The program's log, with the same columns. Long runs show the first ten epochs, then every few hundred.</p>
+      <div class="tw"><table id="log"></table></div>
+    </details>
+  </div>
+</div>
+
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

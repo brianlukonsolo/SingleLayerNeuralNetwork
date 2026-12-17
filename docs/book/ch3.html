@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: The sigmoid function | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Chapter 3: The sigmoid function | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+<script src="../web/network.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html" aria-current="page"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page chapter chapter" id="top" data-page="ch3">
+  <header class="chead"><div class="big">3</div><div class="label">Chapter 3</div><h2>The sigmoid function</h2><div class="crule"></div></header>
+  <div class="goals"><div class="label">In this chapter</div>
+    <ul><li>The formula every neuron uses to produce its output.</li><li>How to calculate it by hand.</li><li>Why outputs always stay between 0 and 1.</li></ul></div>
+
+  <p><span class="ix" id="ix23"></span>Every neuron in our network ends with the same step: it takes its total and squashes it with the <b>sigmoid function</b>:</p>
+  <div class="eq"><span class="q">sigmoid</span>(<i>z</i>) = <span class="frac"><span>1</span><span>1 + <i>e</i><sup>−<i>z</i></sup></span></span>
+    <span class="note">z is the neuron's total; the answer is the neuron's output</span></div>
+
+  <h3><span class="ix" id="ix24"></span>Working it out by hand</h3>
+  <p>Take <i>z</i> = 0.3775 (you will see in <a class="xref" href="ch4.html">Chapter 4</a> that this is the total of <i>h</i><sub>1</sub>). Work from the inside out:</p>
+  <div class="tw"><table class="calc">
+    <tr><th>Step</th><th>Calculation</th><th class="num">Result</th></tr>
+    <tr><td>1. Power of <i>e</i></td><td><i>e</i><sup>−0.3775</sup> (type −0.3775, press <code>e<sup>x</sup></code>)</td><td class="res">0.6855732</td></tr>
+    <tr><td>2. Add 1</td><td>1 + 0.6855732</td><td class="res">1.6855732</td></tr>
+    <tr><td>3. Divide 1 by it</td><td>1 ÷ 1.6855732</td><td class="res">0.5932700</td></tr>
+  </table></div>
+  <p>So <span class="q">sigmoid</span>(0.3775) = 0.5932700. In a spreadsheet, the whole thing is <code>=1/(1+EXP(-0.3775))</code>.</p>
+  <aside class="live" data-sigmoid hidden>
+    <div class="box-title">Work it out here</div>
+    <p><label for="sigmoid-z">Type any total <i>z</i></label> <input id="sigmoid-z" type="number" step="any" value="0.3775" inputmode="decimal"></p>
+    <div class="tw"><table class="calc"><thead><tr><th>Step</th><th>Calculation</th><th class="num">Result</th></tr></thead><tbody data-rows></tbody></table></div>
+  </aside>
+
+
+  <figure>
+    <img src="../web/img/sigmoid.svg" loading="lazy" decoding="async" alt="The sigmoid curve">
+    <div class="caption"><b>Figure 3.1</b> The sigmoid function. Whatever goes in, what comes out lies between 0 and 1. A total of 0 gives exactly 0.5; big positive totals give outputs close to 1, and big negative totals give outputs close to 0.</div>
+  </figure>
+
+  <h3><span class="ix" id="ix25"></span>Why the output is always between 0 and 1</h3>
+  <p><i>e</i><sup>−<i>z</i></sup> is always a positive number, never zero or negative. So the bottom of the fraction, 1 + <i>e</i><sup>−<i>z</i></sup>, is always bigger than 1, and 1 divided by something bigger than 1 is always less than 1. And because everything is positive, the answer is always more than 0.</p>
+  <div class="tw"><table>
+    <tr><th>Total <i>z</i></th><th class="num">−6</th><th class="num">−2</th><th class="num">−1</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">6</th></tr>
+    <tr><td><span class="q">sigmoid</span>(<i>z</i>)</td><td class="num">0.0025</td><td class="num">0.1192</td><td class="num">0.2689</td><td class="num">0.5000</td><td class="num">0.7311</td><td class="num">0.8808</td><td class="num">0.9975</td></tr>
+  </table></div>
+
+  <div class="warn"><div class="box-title">Watch out</div>
+    <p>This is why <b><span class="ix" id="ix26"></span>targets must lie strictly between 0 and 1</b>. If you ask for a target of 1.2, no weights can ever produce it: the network edges closer and closer to 1 but never arrives, and training stops at the epoch limit. The program warns you when this happens.</p></div>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>The sigmoid turns a neuron's total into an output between 0 and 1. Bigger totals give outputs nearer 1; smaller totals give outputs nearer 0.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">3.1</span>Work out <span class="q">sigmoid</span>(0.3925), step by step as in the table above. (It is the output of <i>h</i><sub>2</sub>.)</li>
+    <li><span class="n">3.2</span>Work out <span class="q">sigmoid</span>(−0.3775). Compare it with 1 − <span class="q">sigmoid</span>(0.3775). What do you notice?</li>
+    <li><span class="n">3.3</span>Without calculating, which is bigger: <span class="q">sigmoid</span>(5) or <span class="q">sigmoid</span>(50)? Can either equal 1?</li>
+  </ol></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="ch2.html"><span class="dir">Previous</span>Chapter 2: Meet the program</a><a class="next" href="ch4.html"><span class="dir">Next</span>Chapter 4: The forward pass</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

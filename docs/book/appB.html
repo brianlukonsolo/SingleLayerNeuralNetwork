@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix B: Glossary | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Appendix B: Glossary | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html" aria-current="page"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page back back" id="top" data-page="appB">
+  <header class="chead"><div class="big">B</div><div class="label">Appendix B</div><h2>Glossary</h2><div class="crule"></div></header>
+  <div class="tw"><table class="small split">
+    <tr><td style="width:26%"><b>Acceptable deviation</b></td><td>How close every output must be to its target for training to count as a success. Default 0.01.</td></tr>
+    <tr><td><b>Activation function</b></td><td>The squashing step a neuron applies to its total. Here, always the sigmoid.</td></tr>
+    <tr><td><b>Backpropagation</b></td><td>The method for finding every weight's slope by passing blame backwards from the outputs to the hidden layer.</td></tr>
+    <tr><td><b>Bias</b></td><td>A number added to a neuron's total regardless of its inputs. Fixed in this program: 0.35 for the hidden layer, 0.60 for the outputs.</td></tr>
+    <tr><td><b>Blame</b></td><td>How much the error would change if a neuron's total rose by a tiny amount. Called <i>delta</i> in textbooks and in the code.</td></tr>
+    <tr><td><b>Chain rule</b></td><td>When a change passes through several steps, multiply the scales of the steps.</td></tr>
+    <tr><td><b>Epoch</b></td><td>One round of learning: a forward pass, the blames, and an update of every weight.</td></tr>
+    <tr><td><b>Epoch limit</b></td><td>The number of epochs after which training gives up. Default 10,000.</td></tr>
+    <tr><td><b>Error (total error)</b></td><td>One number for how wrong the outputs are: the sum of 0.5 × (target − output)<sup>2</sup>. Also called loss or cost.</td></tr>
+    <tr><td><b>Forward pass</b></td><td>Running the network from inputs to outputs.</td></tr>
+    <tr><td><b>Gradient descent</b></td><td>Improving weights by repeatedly stepping each one against its slope: "walking downhill" on the error.</td></tr>
+    <tr><td><b>Hidden layer</b></td><td>The neurons between the inputs and the outputs. Their values are not given and not targeted; the network works them out.</td></tr>
+    <tr><td><b>Learning rate</b></td><td>The number that scales every weight step. Default 40.5.</td></tr>
+    <tr><td><b>Neuron</b></td><td>A unit that adds up its weighted inputs and bias, then applies the sigmoid.</td></tr>
+    <tr><td><b>Saturation</b></td><td>When a neuron's total is so large (positive or negative) that its sigmoid is flat, so its slope and blame are nearly 0 and it stops learning.</td></tr>
+    <tr><td><b>Sigmoid</b></td><td>1 / (1 + <i>e</i><sup>−<i>z</i></sup>). Turns any number into one between 0 and 1.</td></tr>
+    <tr><td><b>Slope</b></td><td>How much one value changes per unit change in another, for a very small change. Called a <i>derivative</i> or <i>gradient</i> in textbooks.</td></tr>
+    <tr><td><b>Target</b></td><td>The value you want an output to produce.</td></tr>
+    <tr><td><b>Total</b></td><td>A neuron's weighted inputs added up, plus its bias. Called the <i>net input</i> in textbooks.</td></tr>
+    <tr><td><b>Weight</b></td><td>The number on a connection that says how strongly one neuron's value affects the next. The network learns by changing its weights.</td></tr>
+  </table></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="appA.html"><span class="dir">Previous</span>Appendix A: Symbol translator</a><a class="next" href="appC.html"><span class="dir">Next</span>Appendix C: Formula sheet</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

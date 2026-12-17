@@ -1,0 +1,79 @@
+<div class="pg-head">
+  <h1>The live network</h1>
+  <p>This is the program from the book, rewritten to run in your browser. It has the same network, starting weights and maths, so it gives the same numbers. Change the inputs, targets or learning rate, then play the training back one epoch at a time.</p>
+</div>
+
+<div class="pg">
+  <form class="pg-settings" id="settings" autocomplete="off" novalidate>
+    <fieldset>
+      <legend>The example to learn</legend>
+      <div class="pair">
+        <label>Input <i>x</i><sub>1</sub><input name="x1" type="number" step="any" inputmode="decimal"></label>
+        <label>Input <i>x</i><sub>2</sub><input name="x2" type="number" step="any" inputmode="decimal"></label>
+      </div>
+      <div class="pair">
+        <label>Target <i>t</i><sub>1</sub><input name="t1" type="number" step="any" inputmode="decimal"></label>
+        <label>Target <i>t</i><sub>2</sub><input name="t2" type="number" step="any" inputmode="decimal"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Training settings</legend>
+      <label>Learning rate<input name="rate" type="number" step="any" min="0" inputmode="decimal"></label>
+      <input class="rate-slider" name="rateSlider" type="range" min="-1" max="3" step="0.01" aria-label="Learning rate, on a ratio scale from 0.1 to 1000">
+      <div class="pair">
+        <label>Acceptable deviation<input name="dev" type="number" step="any" min="0" inputmode="decimal"></label>
+        <label>Epoch limit<input name="limit" type="number" step="1" min="1" max="50000" inputmode="numeric"></label>
+      </div>
+    </fieldset>
+    <p class="pg-warning" id="warning" role="alert" hidden></p>
+    <fieldset class="presets">
+      <legend>Runs from the book</legend>
+      <button type="button" data-preset="book">The worked example at rate 40.5 <span>Chapter 2</span></button>
+      <button type="button" data-preset="slow">The same at rate 0.5 <span>Chapters 9 and 10</span></button>
+      <button type="button" data-preset="zigzag">Overshooting at rate 100 <span>Chapter 10</span></button>
+      <button type="button" data-preset="stuck">Saturation at rate 1000 <span>Chapter 10</span></button>
+      <button type="button" data-preset="unreachable">A target the network can't reach <span>Exercise 10.2</span></button>
+    </fieldset>
+  </form>
+
+  <div class="pg-main">
+    <section class="pg-net" aria-label="The network">
+      <svg id="net"></svg>
+      <div class="player">
+        <div class="player-buttons">
+          <button type="button" id="go-first">Start</button>
+          <button type="button" id="go-prev">Back one</button>
+          <button type="button" id="play" class="play">Play</button>
+          <button type="button" id="go-next">Forward one</button>
+          <button type="button" id="go-last">End</button>
+        </div>
+        <label class="scrub"><span>Epoch <output id="epoch-now">0</output> of <span id="epoch-max">0</span></span>
+          <input type="range" id="scrub" min="0" max="0" value="0"></label>
+        <p class="pg-status" id="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="pg-chart">
+      <h2>How close the outputs are</h2>
+      <p class="note">The largest distance between an output and its target, epoch by epoch, on a ratio scale where each gridline is ten times the one below it. Training stops once it falls below the dashed line. Click the chart to jump to an epoch.</p>
+      <div class="chart-wrap"><svg id="chart" role="img"></svg><div class="chart-tip" id="chart-tip" hidden></div></div>
+    </section>
+
+    <section class="pg-work" aria-labelledby="work-title">
+      <h2 id="work-title">The next epoch, worked out</h2>
+      <p class="note" id="work-note"></p>
+      <div id="work"></div>
+    </section>
+
+    <section class="pg-weights">
+      <h2>The weights</h2>
+      <div class="tw"><table id="weights"></table></div>
+    </section>
+
+    <details class="pg-log">
+      <summary>Training log</summary>
+      <p class="note">The program's log, with the same columns. Long runs show the first ten epochs, then every few hundred.</p>
+      <div class="tw"><table id="log"></table></div>
+    </details>
+  </div>
+</div>

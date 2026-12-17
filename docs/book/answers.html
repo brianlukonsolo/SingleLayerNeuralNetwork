@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers to the exercises | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Answers to the exercises | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html" aria-current="page"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page back back answers" id="top" data-page="answers">
+  <header class="chead"><div class="label">Back matter</div><h2>Answers to the exercises</h2><div class="crule"></div></header>
+  <div class="two small">
+  <h4>Chapter 1</h4>
+  <p><b>1.1</b> <i>w</i><sub>2</sub>. <i>w</i><sub>7</sub> feeds <i>o</i><sub>2</sub>, and its input comes from <i>h</i><sub>1</sub>.<br>
+  <b>1.2</b> 3 × 2 = 6 weights into the hidden layer, plus 2 × 2 = 4 into the outputs: 10 weights.<br>
+  <b>1.3</b> The inputs are not computed by the network; they are the numbers you supply. There is nothing for them to add up.</p>
+
+  <h4>Chapter 2</h4>
+  <p><b>2.1</b> 66 epochs; <i>o</i><sub>1</sub> = 0.019375.<br>
+  <b>2.2</b> 4 epochs (final outputs 0.194732 and 0.799876).<br>
+  <b>2.3</b> 9.3820 × 10<sup>−5</sup> = 0.000093820.</p>
+
+  <h4>Chapter 3</h4>
+  <p><b>3.1</b> <i>e</i><sup>−0.3925</sup> = 0.6753663; 1 + 0.6753663 = 1.6753663; 1 ÷ 1.6753663 = 0.5968844.<br>
+  <b>3.2</b> <span class="q">sigmoid</span>(−0.3775) = 0.4067300, which is exactly 1 − 0.5932700. In general, <span class="q">sigmoid</span>(−<i>z</i>) = 1 − <span class="q">sigmoid</span>(<i>z</i>): the curve is symmetrical around the point (0, 0.5).<br>
+  <b>3.3</b> <span class="q">sigmoid</span>(50) is bigger (both are extremely close to 1). Neither equals 1, because <i>e</i><sup>−<i>z</i></sup> is never exactly 0.</p>
+
+  <h4>Chapter 4</h4>
+  <p><b>4.1</b> <span class="q">total</span><sub><i>o</i>2</sub> = 0.2966350 + 0.3282864 + 0.60 = 1.2249214; <i>e</i><sup>−1.2249214</sup> = 0.2937808; 1 ÷ 1.2937808 = 0.7729285.<br>
+  <b>4.2</b> <span class="q">total</span><sub><i>h</i>1</sub> = 0.15 × 1 + 0.20 × 0.10 + 0.35 = 0.52; <i>h</i><sub>1</sub> = <span class="q">sigmoid</span>(0.52) = 0.6271478.<br>
+  <b>4.3</b> <span class="q">total</span><sub><i>o</i>2</sub> = <i>w</i><sub>7</sub> × <i>h</i><sub>1</sub> + <i>w</i><sub>8</sub> × <i>h</i><sub>2</sub> + <i>b</i><sub>2</sub>.</p>
+
+  <h4>Chapter 5</h4>
+  <p><b>5.1</b> 0.2170715<sup>2</sup> = 0.0471201; half of that is 0.0235600.<br>
+  <b>5.2</b> 0.5 × (0.01 − 0.742088)<sup>2</sup> + 0.5 × (0.99 − 0.775285)<sup>2</sup> = 0.267976 + 0.023051 = 0.291028. Yes, it went down from 0.298371. The program shows the same value, rounded: 2.9103e-01.<br>
+  <b>5.3</b> Moving <i>o</i><sub>1</sub>: its error falls from 0.5 × 0.74<sup>2</sup> = 0.2738 to 0.5 × 0.64<sup>2</sup> = 0.2048, a drop of 0.0690. Moving <i>o</i><sub>2</sub>: from 0.5 × 0.22<sup>2</sup> = 0.0242 to 0.5 × 0.12<sup>2</sup> = 0.0072, a drop of 0.0170. Fixing the worse output helps more.</p>
+
+  <h4>Chapter 6</h4>
+  <p><b>6.1</b> 0.7729285 × (1 − 0.7729285) = 0.7729285 × 0.2270715 = 0.1755101.<br>
+  <b>6.2</b> <i>h</i><sub>2</sub> × <i>o</i><sub>1</sub> × (1 − <i>o</i><sub>1</sub>) × (<i>o</i><sub>1</sub> − <i>t</i><sub>1</sub>) = 0.5968844 × 0.1868156 × 0.7413651 = 0.0826676.<br>
+  <b>6.3</b> 0.9999 × 0.0001 = 0.0000999 (about 0.0001). The neuron is saturated: changing its total barely changes its output, so its weights hardly learn. See <a class="xref" href="ch10.html">Chapter 10</a>.</p>
+
+  <h4>Chapter 7</h4>
+  <p><b>7.1</b> (0.7729285 − 0.99) × 0.7729285 × 0.2270715 = −0.2170715 × 0.1755101 = −0.0380982.<br>
+  <b>7.2</b> Slope for <i>w</i><sub>7</sub> = −0.0380982 × 0.5932700 = −0.0226025; slope for <i>w</i><sub>8</sub> = −0.0380982 × 0.5968844 = −0.0227402. Both are negative, so both weights go up.<br>
+  <b>7.3</b> 0, because (<i>o</i> − <i>t</i>) = 0. A perfect output is not blamed.</p>
+
+  <h4>Chapter 8</h4>
+  <p><b>8.1</b> (0.1384986 × 0.45 − 0.0380982 × 0.55) × 0.2406134 = 0.0413703 × 0.2406134 = 0.0099543.<br>
+  <b>8.2</b> 0. If <i>h</i><sub>1</sub> is not connected to any output, it cannot affect the error, so it gets no blame.<br>
+  <b>8.3</b> + <span class="q">blame</span><sub><i>o</i>3</sub> × <i>w</i><sub>9</sub>, inside the brackets.</p>
+
+  <h4>Chapter 9</h4>
+  <p><b>9.1</b> <i>w</i><sub>8</sub>: 0.55 − 0.5 × (−0.0380982) × 0.5968844 = 0.5613701. <i>w</i><sub>3</sub>: 0.25 − 0.5 × 0.0099543 × 0.05 = 0.2497511.<br>
+  <b>9.2</b> Yes: <i>h</i><sub>1</sub> = 0.593257, <i>h</i><sub>2</sub> = 0.596869, <i>o</i><sub>1</sub> = 0.742088 and <i>o</i><sub>2</sub> = 0.775285, as in the program.<br>
+  <b>9.3</b> The hidden blames (about 0.009) are much smaller than the output blames (about 0.14), because they are multiplied by the weights and by another sigmoid slope of about 0.24. And the incoming values (0.05 and 0.10) are much smaller than <i>h</i><sub>1</sub> and <i>h</i><sub>2</sub> (about 0.59).</p>
+
+  <h4>Chapter 10</h4>
+  <p><b>10.1</b> Yes, 548. Using rate × epochs ≈ 2,750, a rate of 2 should take about 1,375 epochs; the program takes 1,373.<br>
+  <b>10.2</b> <i>o</i><sub>1</sub> creeps towards 1 (0.999847 after 1,000 epochs) but can never reach 1.2, so training stops at the epoch limit and reports failure.<br>
+  <b>10.3</b> The bar uses a ratio scale. Early on, each epoch shrinks the distance by a large factor; near the end, the outputs approach their targets more slowly, because the sigmoid's slope gets smaller as outputs near 0 or 1, and the error's slope (<i>o</i> − <i>t</i>) shrinks too.</p>
+
+  <h4>Chapter 11</h4>
+  <p><b>11.1</b> <code>errorFromOutputs += outputNeuron.getDelta() * outputNeuron.getWeight(h);</code><br>
+  <b>11.2</b> The hidden blames would use the <i>new</i> output weights instead of the ones that produced the error, so the hidden layer would be blamed for something it didn't do, and its weights would move the wrong amount.</p>
+  </div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="ch12.html"><span class="dir">Previous</span>Chapter 12: Projects</a><a class="next" href="appA.html"><span class="dir">Next</span>Appendix A: Symbol translator</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

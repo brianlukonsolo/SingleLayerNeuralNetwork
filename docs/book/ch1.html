@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: The big picture | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Chapter 1: The big picture | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html" aria-current="page"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page chapter chapter" id="top" data-page="ch1">
+  <header class="chead"><div class="big">1</div><div class="label">Chapter 1</div><h2>The big picture</h2><div class="crule"></div></header>
+  <div class="goals"><div class="label">In this chapter</div>
+    <ul><li>What a neuron does, in one sentence.</li><li>The parts of our network and the names we give them.</li><li>What "learning" means for a network.</li></ul></div>
+
+  <h3>A neuron is a tiny formula</h3>
+  <p><span class="ix" id="ix4"></span>An artificial neuron takes some numbers in, and gives one number out. It does this in two steps:</p>
+  <ol>
+    <li><b>Add up.</b> <span class="ix" id="ix5"></span>Multiply each incoming number by a <b>weight</b>, add the results together, and add one more number <span class="ix" id="ix6"></span>called the <b>bias</b>. <span class="ix" id="ix7"></span>We call the result the neuron's <b>total</b>.</li>
+    <li><b>Squash.</b> <span class="ix" id="ix8"></span>Feed the total into the <b>sigmoid function</b>, which turns any number into a number between 0 and 1. That is the neuron's <b>output</b>.</li>
+  </ol>
+  <p>A weight says how much one input matters to the neuron. A big positive weight means "this input pushes my output up a lot"; a negative weight means "this input pushes my output down". The bias is a fixed nudge that the neuron adds no matter what its inputs are.</p>
+
+  <h3>Our network</h3>
+  <p><span class="ix" id="ix9"></span>Neurons are arranged in <b>layers</b>. Our network has <span class="ix" id="ix10"></span>three: two <b>inputs</b>, <span class="ix" id="ix11"></span>two <b>hidden</b> neurons and <span class="ix" id="ix12"></span>two <b>outputs</b>, so it is called a 2–2–2 network. Every neuron in one layer is connected to every neuron in the next, and each connection has its own weight.</p>
+
+  <figure>
+    <img src="../web/img/network-architecture.svg" loading="lazy" decoding="async" alt="The 2-2-2 network">
+    <div class="caption"><b>Figure 1.1</b> The network with its starting weights. Solid arrows are the eight weights the network learns; dashed arrows are the two biases, which stay fixed. The numbers on the left are the inputs, and the numbers on the right are the targets the outputs should learn to produce.</div>
+  </figure>
+
+  <div class="tw"><table>
+    <tr><th style="width:18%">Name</th><th>What it is</th><th class="num" style="width:22%">Starting value</th></tr>
+    <tr><td><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub></td><td>The two <b>inputs</b>: numbers you type in</td><td class="num">0.05, 0.10</td></tr>
+    <tr><td><i>h</i><sub>1</sub>, <i>h</i><sub>2</sub></td><td>The outputs of the two <b>hidden</b> neurons</td><td class="num">worked out</td></tr>
+    <tr><td><i>o</i><sub>1</sub>, <i>o</i><sub>2</sub></td><td>The network's two <b>outputs</b></td><td class="num">worked out</td></tr>
+    <tr><td><i>t</i><sub>1</sub>, <i>t</i><sub>2</sub></td><td><span class="ix" id="ix13"></span>The <b>targets</b>: what you want <i>o</i><sub>1</sub> and <i>o</i><sub>2</sub> to become</td><td class="num">0.01, 0.99</td></tr>
+    <tr><td><i>w</i><sub>1</sub> … <i>w</i><sub>4</sub></td><td>Weights from the inputs to the hidden neurons</td><td class="num">0.15, 0.20, 0.25, 0.30</td></tr>
+    <tr><td><i>w</i><sub>5</sub> … <i>w</i><sub>8</sub></td><td>Weights from the hidden neurons to the outputs</td><td class="num">0.40, 0.45, 0.50, 0.55</td></tr>
+    <tr><td><i>b</i><sub>1</sub>, <i>b</i><sub>2</sub></td><td>The <b>biases</b> of the hidden layer and the output layer</td><td class="num">0.35, 0.60</td></tr>
+  </table></div>
+
+  <p><span class="ix" id="ix14"></span>The weights are numbered in a fixed pattern. <i>w</i><sub>1</sub> and <i>w</i><sub>2</sub> feed <i>h</i><sub>1</sub> (from <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>), <i>w</i><sub>3</sub> and <i>w</i><sub>4</sub> feed <i>h</i><sub>2</sub>. Then <i>w</i><sub>5</sub> and <i>w</i><sub>6</sub> feed <i>o</i><sub>1</sub> (from <i>h</i><sub>1</sub> and <i>h</i><sub>2</sub>), and <i>w</i><sub>7</sub> and <i>w</i><sub>8</sub> feed <i>o</i><sub>2</sub>.</p>
+
+  <h3>What "learning" means</h3>
+  <p>With its starting weights, the network's outputs are nowhere near the targets: it produces 0.7514 where we want 0.01. <b>Learning</b> means adjusting the eight weights, a little at a time, until the outputs are close enough to the targets. <span class="ix" id="ix15"></span>Each round of adjustment is called an <b>epoch</b>. <span class="ix" id="ix16"></span>The method for deciding how to adjust each weight is called <b>backpropagation</b>, and by <a class="xref" href="ch9.html">Chapter 9</a> you will be able to do it by hand.</p>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>A neural network is a formula with adjustable numbers (the weights). Learning means finding weights that make the formula give the answers you want.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">1.1</span>Which weight connects <i>x</i><sub>2</sub> to <i>h</i><sub>1</sub>? Which neuron does <i>w</i><sub>7</sub> feed, and where does its input come from?</li>
+    <li><span class="n">1.2</span>How many weights would a network with 3 inputs, 2 hidden neurons and 2 outputs have? <span class="muted">(Every neuron connects to every neuron in the next layer.)</span></li>
+    <li><span class="n">1.3</span>Why do you think the inputs <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub> have no weights going <i>into</i> them?</li>
+  </ol></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="howto.html"><span class="dir">Previous</span>How to use this book</a><a class="next" href="ch2.html"><span class="dir">Next</span>Chapter 2: Meet the program</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

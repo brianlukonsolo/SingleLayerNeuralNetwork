@@ -16,14 +16,15 @@ import re
 import shutil
 import subprocess
 import tempfile
-from collections import OrderedDict
 from pathlib import Path
 
 import fitz  # PyMuPDF
 import pyphen
 
+from booksource import INDEX_SLOT, expand, index_html, number_index_markers, read, see_references
+from booksource import sections as read_sections
+
 HERE = Path(__file__).resolve().parent
-SRC = HERE / "course.src.html"
 HTML = HERE / "course.html"
 PDF = HERE.parent / "neural-network-course.pdf"
 COVER_PNG = HERE / "cover.png"
@@ -37,14 +38,6 @@ MM = 72 / 25.4
 
 
 # ------------------------------------------------------------------ 1. source to HTML
-
-def expand(body):
-    body = re.sub(r"@(blame|slope|total)_([a-z])(\d+)", r'<span class="q">\1</span><sub><i>\2</i>\3</sub>', body)
-    body = re.sub(r"@(rate|sigmoid)\b", r'<span class="q">\1</span>', body)
-    body = re.sub(r"@([A-Za-z])(\d*)", lambda m: f"<i>{m.group(1)}</i>" + (f"<sub>{m.group(2)}</sub>" if m.group(2) else ""), body)
-    assert "@" not in body, body[body.index("@") - 60: body.index("@") + 60]
-    return body
-
 
 def hyphenate(body):
     """Adds soft hyphens to long words in running text (p, li, td), so justified lines stay even."""
@@ -77,56 +70,25 @@ def keep_short_blocks_whole(body, max_chars=440):
     return re.sub(r"<(p|li)\b[^>]*>.*?</\1>", mark, body, flags=re.S)
 
 
-def number_index_markers(body):
-    terms = []
-
-    def mark(m):
-        terms.append(htmllib.unescape(m.group(1)))
-        return f'<span class="ix" id="ix{len(terms)}"></span>'
-    return re.sub(r'<span class="ix" data-t="([^"]+)"></span>', mark, body), terms
+head, body = read()
+body, index_terms = number_index_markers(keep_short_blocks_whole(hyphenate(expand(body))))
+see_refs = see_references(body)
+sections = read_sections(body)
 
 
-def index_html(terms, see, page_of=None):
-    """The index entries. Without page_of, every marker gets its own link (to find its page); with it, one link per page."""
-    entries = OrderedDict()
-    for n, term in enumerate(terms, 1):
-        main, _, subterm = term.partition("!")
-        entries.setdefault(main, OrderedDict()).setdefault(subterm, []).append(n)
-    for main in see:
-        entries.setdefault(main, OrderedDict())
+def first_pass_links(ids):
+    """Before the page numbers are known, every marker gets its own link, so Edge records where each one lands."""
+    return ", ".join(f'<a href="#ix{n}">000</a>' for n in ids)
 
+
+def page_links(page_of):
+    """One link per page, in page order, showing the printed page number."""
     def links(ids):
-        if page_of is None:
-            return ", ".join(f'<a href="#ix{n}">000</a>' for n in ids)
         pages = {}
         for n in ids:
             pages.setdefault(page_of[f"ix{n}"], n)
         return ", ".join(f'<a href="#ix{n}">{folio(page)}</a>' for page, n in sorted(pages.items()))
-
-    key = lambda t: re.sub(r"[^a-z ]", "", t.lower())
-    rows, letter = [], None
-    for main in sorted(entries, key=key):
-        if key(main)[0].upper() != letter:
-            letter = key(main)[0].upper()
-            rows.append(f'<div class="ixl">{letter}</div>')
-        subs = entries[main]
-        if main in see:
-            rows.append(f'<p>{main}, <span class="see">see</span> {see[main]}</p>')
-            continue
-        top = subs.get("", [])
-        rows.append(f"<p>{main}" + (f", {links(top)}" if top else "") + "</p>")
-        for subterm, ids in subs.items():
-            if subterm:
-                rows.append(f'<p class="sub">{subterm}, {links(ids)}</p>')
-    return "\n".join(rows)
-
-
-source = SRC.read_text(encoding="utf-8")
-head, body = source.split("<body>", 1)
-body, index_terms = number_index_markers(keep_short_blocks_whole(hyphenate(expand(body))))
-see_refs = dict(pair.split(">") for pair in re.search(r'data-see="([^"]+)"', body).group(1).split("|"))
-sections = [dict(re.findall(r'(\w[\w-]*)="([^"]*)"', attrs)) for attrs in re.findall(r"<section ([^>]+)>", body)]
-INDEX_SLOT = "<!-- the build fills this in -->"
+    return links
 
 
 def render(index_rows, fill=None):
@@ -151,7 +113,7 @@ def render(index_rows, fill=None):
 
 # ------------------------------------------------------------------ 2. first pass: where everything lands
 
-doc, page_of = render(index_html(index_terms, see_refs))
+doc, page_of = render(index_html(index_terms, see_refs, first_pass_links))
 main_start = page_of["part1"]
 
 
@@ -174,7 +136,7 @@ def folio(page):
 
 first_pass = dict(page_of)
 doc.close()
-doc, page_of = render(index_html(index_terms, see_refs, first_pass),
+doc, page_of = render(index_html(index_terms, see_refs, page_links(first_pass)),
                       fill=lambda name: folio(first_pass[name]))
 moved = {k: (v, page_of.get(k)) for k, v in first_pass.items() if page_of.get(k) != v and not k.startswith("ix")}
 moved.update({k: (v, page_of.get(k)) for k, v in first_pass.items() if k.startswith("ix") and page_of.get(k) != v})

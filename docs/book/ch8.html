@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8: Blame for the hidden neurons | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Chapter 8: Blame for the hidden neurons | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html" aria-current="page"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page chapter chapter" id="top" data-page="ch8">
+  <header class="chead"><div class="big">8</div><div class="label">Chapter 8</div><h2>Blame for the hidden neurons</h2><div class="crule"></div></header>
+  <div class="goals"><div class="label">In this chapter</div>
+    <ul><li>Why hidden neurons have no target, and how they get blame anyway.</li><li>The blame of <i>h</i><sub>1</sub> and <i>h</i><sub>2</sub>, worked out.</li></ul></div>
+
+  <p><span class="ix" id="ix40"></span>Hidden neurons have no target of their own, so we cannot compare them with anything. But they <b>feed</b> the output neurons, so they share responsibility for the outputs' errors. <i>h</i><sub>1</sub> reaches <i>o</i><sub>1</sub> through <i>w</i><sub>5</sub> and reaches <i>o</i><sub>2</sub> through <i>w</i><sub>7</sub>. A change in <i>h</i><sub>1</sub> therefore affects the error through two routes, and we add them up:</p>
+  <div class="eq"><span class="q">blame</span><sub><i>h</i>1</sub> = (<span class="q">blame</span><sub><i>o</i>1</sub> × <i>w</i><sub>5</sub> + <span class="q">blame</span><sub><i>o</i>2</sub> × <i>w</i><sub>7</sub>) × <i>h</i><sub>1</sub> × (1 − <i>h</i><sub>1</sub>)
+    <span class="note">blame passed back along each weight, added up  ×  how sensitive h₁ is</span></div>
+  <div class="eq"><span class="q">blame</span><sub><i>h</i>2</sub> = (<span class="q">blame</span><sub><i>o</i>1</sub> × <i>w</i><sub>6</sub> + <span class="q">blame</span><sub><i>o</i>2</sub> × <i>w</i><sub>8</sub>) × <i>h</i><sub>2</sub> × (1 − <i>h</i><sub>2</sub>)</div>
+  <p>Each route carries the output's blame, scaled by the weight of the connection: a strong connection passes back a lot of blame, and a weak one passes back little.</p>
+
+  <div class="tw"><table class="calc">
+    <tr><th>Neuron</th><th>Blame passed back</th><th>Sensitivity</th><th class="num">Blame</th></tr>
+    <tr><td><i>h</i><sub>1</sub></td><td>0.1384986 × 0.40 + (−0.0380982) × 0.50<br>= 0.0553994 − 0.0190491 = 0.0363503</td><td>0.5932700 × 0.4067300<br>= 0.2413007</td><td class="res">0.0087714</td></tr>
+    <tr><td><i>h</i><sub>2</sub></td><td>0.1384986 × 0.45 + (−0.0380982) × 0.55<br>= 0.0623244 − 0.0209540 = 0.0413703</td><td>0.5968844 × 0.4031156<br>= 0.2406134</td><td class="res">0.0099543</td></tr>
+  </table></div>
+  <p>Notice how the two outputs pull in opposite directions: <i>o</i><sub>1</sub> wants the hidden outputs lower, and <i>o</i><sub>2</sub> wants them higher. <i>o</i><sub>1</sub>'s blame is bigger, so it wins, and both hidden blames end up positive.</p>
+
+  <div class="warn"><div class="box-title">Watch out: use the old weights</div>
+    <p><span class="ix" id="ix41"></span>Compute <b>all</b> the blames before changing <b>any</b> weight. The hidden blames must use <i>w</i><sub>5</sub> to <i>w</i><sub>8</sub> as they were at the start of the epoch (0.40, 0.45, 0.50, 0.55). Version 1 of this program mixed up two of these weights (<i>w</i><sub>6</sub> and <i>w</i><sub>7</sub>) at this step, so its hidden neurons were given the wrong blame.</p></div>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>Blame flows backwards. A hidden neuron's blame is the blame of every neuron it feeds, scaled by the connecting weights and added up, then multiplied by its own sensitivity. This backwards flow of blame is what gives <b>backpropagation</b> its name.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">8.1</span>Recompute <span class="q">blame</span><sub><i>h</i>2</sub> yourself.</li>
+    <li><span class="n">8.2</span>Suppose <i>w</i><sub>5</sub> were 0 and <i>w</i><sub>7</sub> were 0. What would <span class="q">blame</span><sub><i>h</i>1</sub> be, and why does that make sense?</li>
+    <li><span class="n">8.3</span>In a network with a third output <i>o</i><sub>3</sub> (reached from <i>h</i><sub>1</sub> by a weight <i>w</i><sub>9</sub>), what extra term would <span class="q">blame</span><sub><i>h</i>1</sub> need?</li>
+  </ol></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="ch7.html"><span class="dir">Previous</span>Chapter 7: Blame for the output neurons</a><a class="next" href="ch9.html"><span class="dir">Next</span>Chapter 9: Updating the weights</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11: From algebra to Java | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Chapter 11: From algebra to Java | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html" aria-current="page"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page chapter chapter" id="top" data-page="ch11">
+  <header class="chead"><div class="big">11</div><div class="label">Chapter 11</div><h2>From algebra to Java</h2><div class="crule"></div></header>
+  <div class="goals"><div class="label">In this chapter</div>
+    <ul><li>Where each formula from this book lives in the program's code.</li></ul></div>
+
+  <p><span class="ix" id="ix48"></span>The program is small enough to read in an afternoon, and every formula you have learned appears in it almost word for word. The maths lives in the <code>model</code> folder; the training loop in <code>training</code>; and the screen output in <code>app</code>. Two pieces of Java notation will help: <code>a += b</code> means "new a = a + b", and <code>a -= b</code> means "new a = a − b".</p>
+
+  <h4>The sigmoid and its slope (<a class="xref" href="ch3.html">Chapters 3</a> and <a class="xref" href="ch6.html">6</a>) · <code>model/Sigmoid.java</code></h4>
+<pre class="code"><span class="k">public static double</span> apply(<span class="k">double</span> x) {
+    <span class="k">return</span> 1.0 / (1.0 + Math.exp(-x));     <span class="c">// 1 / (1 + e^(-z))</span>
+}
+<span class="k">public static double</span> derivativeFromOutput(<span class="k">double</span> output) {
+    <span class="k">return</span> output * (1.0 - output);        <span class="c">// slope = y × (1 − y)</span>
+}</pre>
+
+  <h4>One neuron's forward step (<a class="xref" href="ch4.html">Chapter 4</a>) · <code>model/Neuron.java</code></h4>
+<pre class="code"><span class="k">double</span> weightedSum = bias;                  <span class="c">// start the total with the bias</span>
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; weights.length; i++) {
+    weightedSum += weights[i] * inputs[i];  <span class="c">// add each weight × input</span>
+}
+output = Sigmoid.apply(weightedSum);        <span class="c">// output = sigmoid(total)</span></pre>
+
+  <h4>The total error (<a class="xref" href="ch5.html">Chapter 5</a>) · <code>training/Trainer.java</code></h4>
+<pre class="code"><span class="k">double</span> difference = targets[i] - outputs[i];
+total += 0.5 * difference * difference;        <span class="c">// E = sum of 0.5 × (t − o)²</span></pre>
+
+  <h4>Blame for the outputs (<a class="xref" href="ch7.html">Chapter 7</a>) · <code>model/NeuralNetwork.java</code></h4>
+<pre class="code"><span class="c">// blame = (o − t) × o × (1 − o)</span>
+<span class="k">double</span> error = neuron.getOutput() - targets[o];
+neuron.setDelta(error * Sigmoid.derivativeFromOutput(neuron.getOutput()));</pre>
+
+  <h4>Blame for the hidden neurons (<a class="xref" href="ch8.html">Chapter 8</a>) · <code>model/NeuralNetwork.java</code></h4>
+<pre class="code"><span class="k">double</span> errorFromOutputs = 0.0;
+<span class="k">for</span> (Neuron outputNeuron : outputLayer.getNeurons()) {
+    <span class="c">// add up blame × weight from every output neuron</span>
+    errorFromOutputs += outputNeuron.getDelta() * outputNeuron.getWeight(h);
+}
+<span class="c">// then multiply by h × (1 − h)</span>
+hiddenNeuron.setDelta(errorFromOutputs
+        * Sigmoid.derivativeFromOutput(hiddenNeuron.getOutput()));</pre>
+
+  <h4>The weight update (<a class="xref" href="ch9.html">Chapter 9</a>) · <code>model/Neuron.java</code></h4>
+<pre class="code"><span class="c">// new w = w − rate × blame × incoming value</span>
+weights[i] -= learningRate * delta * inputs[i];</pre>
+
+  <h4>One epoch, in order (<a class="xref" href="ch9.html">Chapter 9</a>) · <code>model/NeuralNetwork.java</code></h4>
+<pre class="code">feedForward(inputs);            <span class="c">// forward pass</span>
+calculateOutputDeltas(targets); <span class="c">// blame for the outputs</span>
+calculateHiddenDeltas();        <span class="c">// hidden blame (uses the old weights)</span>
+outputLayer.updateWeights(hiddenLayer.getOutputs(), learningRate); <span class="c">// w5 … w8</span>
+hiddenLayer.updateWeights(inputs, learningRate);                   <span class="c">// w1 … w4</span></pre>
+
+  <h4>The stopping rule (<a class="xref" href="ch10.html">Chapter 10</a>) · <code>training/Trainer.java</code></h4>
+<pre class="code"><span class="k">if</span> (Math.abs(outputs[i] - targets[i]) &gt;= settings.getAcceptableDeviation()) {
+    <span class="k">return false</span>;   <span class="c">// some output is still too far away</span>
+}</pre>
+  <p class="small muted"><code>Math.abs</code> is the distance ignoring the minus sign: <code>Math.abs(-0.3)</code> is 0.3.</p>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">11.1</span>In the hidden-blame code, which line adds up the blame passed back from every output neuron?</li>
+    <li><span class="n">11.2</span>What would go wrong if <code>calculateHiddenDeltas()</code> were called <i>after</i> <code>outputLayer.updateWeights(…)</code>?</li>
+  </ol></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="ch10.html"><span class="dir">Previous</span>Chapter 10: The training loop</a><a class="next" href="ch12.html"><span class="dir">Next</span>Chapter 12: Projects</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

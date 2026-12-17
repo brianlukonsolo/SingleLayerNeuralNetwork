@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: Slopes: how a small change ripples through | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Chapter 6: Slopes: how a small change ripples through | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html" aria-current="page"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page chapter chapter" id="top" data-page="ch6">
+  <header class="chead"><div class="big">6</div><div class="label">Chapter 6</div><h2>Slopes: how a small change ripples through</h2><div class="crule"></div></header>
+  <div class="goals"><div class="label">In this chapter</div>
+    <ul><li>What the slope of the error is, and why it tells us how to change a weight.</li><li>Two shortcuts that make slopes easy to compute.</li><li>How to chain slopes together.</li></ul></div>
+
+  <h3>The question we want to answer</h3>
+  <p>We want to change each weight so that the error <i>E</i> goes down. For any one weight, say <i>w</i><sub>5</sub>, we ask: <b>if I make <i>w</i><sub>5</sub> a tiny bit bigger, does the error go up or down, and by how much?</b> <span class="ix" id="ix32"></span>The answer is called the <b>slope</b> of the error for <i>w</i><sub>5</sub>:</p>
+  <div class="eq">slope for <i>w</i><sub>5</sub> = <span class="frac"><span>change in <i>E</i></span><span>change in <i>w</i><sub>5</sub></span></span>
+    <span class="note">for a very small change in w₅, with everything else kept the same</span></div>
+  <ul>
+    <li>A <b>positive</b> slope means "increasing <i>w</i><sub>5</sub> increases the error", so we should <b>decrease</b> <i>w</i><sub>5</sub>.</li>
+    <li>A <b>negative</b> slope means "increasing <i>w</i><sub>5</sub> decreases the error", so we should <b>increase</b> <i>w</i><sub>5</sub>.</li>
+    <li>A <b>big</b> slope means the error is very sensitive to <i>w</i><sub>5</sub>; a slope near 0 means <i>w</i><sub>5</sub> barely matters right now.</li>
+  </ul>
+
+  <figure>
+    <img src="../web/img/error-hill.svg" loading="lazy" decoding="async" alt="The error as a function of w5">
+    <div class="caption"><b>Figure 6.1</b> The total error for different values of <i>w</i><sub>5</sub>, with every other weight kept at its starting value. At <i>w</i><sub>5</sub> = 0.40 the curve slopes upwards (slope 0.0822), so we move <i>w</i><sub>5</sub> down, which is downhill. The learning rate (<a class="xref" href="ch10.html">Chapter 10</a>) sets how far we step: a rate of 0.5 takes a tiny step, and a rate of 40.5 a giant one.</div>
+  </figure>
+
+  <h3><span class="ix" id="ix33"></span>Finding a slope by nudging</h3>
+  <p>You can always find a slope by experiment: nudge the value by a tiny amount, recompute, and divide the change in the result by the nudge. Try it on the sigmoid of <i>h</i><sub>1</sub>. Its total is 0.3775; nudge it up by 0.0001:</p>
+  <div class="tw"><table class="calc">
+    <tr><td><span class="q">sigmoid</span>(0.3776) − <span class="q">sigmoid</span>(0.3775)</td><td>0.5932941 − 0.5932700</td><td class="res">0.0000241</td></tr>
+    <tr><td>Divide by the nudge</td><td>0.0000241 ÷ 0.0001</td><td class="res">0.2413</td></tr>
+  </table></div>
+
+  <h3><span class="ix" id="ix34"></span><span class="ix" id="ix35"></span>Shortcut 1: the slope of the sigmoid</h3>
+  <p>The sigmoid has a remarkable property: its slope can be worked out from its <b>output</b> alone. If a neuron's output is <i>y</i>, then:</p>
+  <div class="eq">slope of the sigmoid = <i>y</i> × (1 − <i>y</i>)</div>
+  <p>Check: <i>h</i><sub>1</sub> = 0.5932700, so 0.5932700 × (1 − 0.5932700) = 0.5932700 × 0.4067300 = <b>0.2413007</b>, which matches the nudge experiment. No more nudging needed.</p>
+
+  <h3><span class="ix" id="ix36"></span>Shortcut 2: the slope of the error for an output</h3>
+  <p>If <i>o</i><sub>1</sub> rises by a tiny amount, <i>E</i><sub>1</sub> = 0.5 × (<i>t</i><sub>1</sub> − <i>o</i><sub>1</sub>)<sup>2</sup> changes by (<i>o</i><sub>1</sub> − <i>t</i><sub>1</sub>) times that amount. (This is where the half helps: without it, there would be an extra 2.)</p>
+  <div class="eq">slope of <i>E</i> for <i>o</i><sub>1</sub> = <i>o</i><sub>1</sub> − <i>t</i><sub>1</sub> = 0.7513651 − 0.01 = 0.7413651</div>
+  <p>It is positive because <i>o</i><sub>1</sub> is above its target: raising <i>o</i><sub>1</sub> further makes things worse.</p>
+
+  <h3>Chaining slopes together</h3>
+  <p>A change in <i>w</i><sub>5</sub> does not reach the error directly. It travels through a chain of steps, and each step scales it:</p>
+  <div class="tw"><table class="calc">
+    <tr><th>Step</th><th>How the step scales a small change</th><th class="num">Scale</th></tr>
+    <tr><td><i>w</i><sub>5</sub> → <span class="q">total</span><sub><i>o</i>1</sub></td><td><span class="q">total</span><sub><i>o</i>1</sub> contains <i>w</i><sub>5</sub> × <i>h</i><sub>1</sub>, so it changes by <i>h</i><sub>1</sub> times as much</td><td class="num">0.5932700</td></tr>
+    <tr><td><span class="q">total</span><sub><i>o</i>1</sub> → <i>o</i><sub>1</sub></td><td>the slope of the sigmoid (shortcut 1): <i>o</i><sub>1</sub> × (1 − <i>o</i><sub>1</sub>)</td><td class="num">0.1868156</td></tr>
+    <tr><td><i>o</i><sub>1</sub> → <i>E</i></td><td>the slope of the error (shortcut 2): <i>o</i><sub>1</sub> − <i>t</i><sub>1</sub></td><td class="num">0.7413651</td></tr>
+    <tr class="total"><td colspan="2">Slope for <i>w</i><sub>5</sub> = multiply them all together</td><td class="res">0.0821670</td></tr>
+  </table></div>
+  <p><span class="ix" id="ix37"></span>This is the <b>chain rule</b>, in plain words: <b>when a change passes through several steps, multiply the scales of the steps</b>. You can check the answer by nudging <i>w</i><sub>5</sub> from 0.40 to 0.4001 and recomputing the error: it rises by 0.0000082, which is 0.0821670 × 0.0001.</p>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>The slope tells us which way to move a weight, and how much the error cares about it. To get the slope of a weight, multiply the scales of every step between the weight and the error.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">6.1</span>Use shortcut 1 to find the slope of the sigmoid at <i>o</i><sub>2</sub> = 0.7729285.</li>
+    <li><span class="n">6.2</span>Find the slope for <i>w</i><sub>6</sub> using a chain like the one above. (<i>w</i><sub>6</sub> multiplies <i>h</i><sub>2</sub>, not <i>h</i><sub>1</sub>.)</li>
+    <li><span class="n">6.3</span>A neuron's output is 0.9999. What is the slope of its sigmoid? What does that mean for learning?</li>
+  </ol></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="ch5.html"><span class="dir">Previous</span>Chapter 5: Measuring the error</a><a class="next" href="ch7.html"><span class="dir">Next</span>Chapter 7: Blame for the output neurons</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

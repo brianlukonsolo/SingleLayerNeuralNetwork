@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix C: Formula sheet | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Appendix C: Formula sheet | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html" aria-current="page"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page back back" id="top" data-page="appC">
+  <header class="chead"><div class="big">C</div><div class="label">Appendix C</div><h2>Formula sheet</h2><div class="crule"></div></header>
+  <p>Everything you need for one epoch of a 2–2–2 network, in order.</p>
+
+  <h4>1 · Forward pass</h4>
+  <div class="eq" style="text-align:left">
+    <span class="q">total</span><sub><i>h</i>1</sub> = <i>w</i><sub>1</sub> × <i>x</i><sub>1</sub> + <i>w</i><sub>2</sub> × <i>x</i><sub>2</sub> + <i>b</i><sub>1</sub> &nbsp;&nbsp;&nbsp;&nbsp; <i>h</i><sub>1</sub> = <span class="q">sigmoid</span>(<span class="q">total</span><sub><i>h</i>1</sub>)<br>
+    <span class="q">total</span><sub><i>h</i>2</sub> = <i>w</i><sub>3</sub> × <i>x</i><sub>1</sub> + <i>w</i><sub>4</sub> × <i>x</i><sub>2</sub> + <i>b</i><sub>1</sub> &nbsp;&nbsp;&nbsp;&nbsp; <i>h</i><sub>2</sub> = <span class="q">sigmoid</span>(<span class="q">total</span><sub><i>h</i>2</sub>)<br>
+    <span class="q">total</span><sub><i>o</i>1</sub> = <i>w</i><sub>5</sub> × <i>h</i><sub>1</sub> + <i>w</i><sub>6</sub> × <i>h</i><sub>2</sub> + <i>b</i><sub>2</sub> &nbsp;&nbsp;&nbsp;&nbsp; <i>o</i><sub>1</sub> = <span class="q">sigmoid</span>(<span class="q">total</span><sub><i>o</i>1</sub>)<br>
+    <span class="q">total</span><sub><i>o</i>2</sub> = <i>w</i><sub>7</sub> × <i>h</i><sub>1</sub> + <i>w</i><sub>8</sub> × <i>h</i><sub>2</sub> + <i>b</i><sub>2</sub> &nbsp;&nbsp;&nbsp;&nbsp; <i>o</i><sub>2</sub> = <span class="q">sigmoid</span>(<span class="q">total</span><sub><i>o</i>2</sub>)<br>
+    <span class="note">where sigmoid(z) = 1 / (1 + e<sup>−z</sup>)</span></div>
+
+  <h4>2 · Error</h4>
+  <div class="eq" style="text-align:left"><i>E</i> = 0.5 × (<i>t</i><sub>1</sub> − <i>o</i><sub>1</sub>)<sup>2</sup> + 0.5 × (<i>t</i><sub>2</sub> − <i>o</i><sub>2</sub>)<sup>2</sup></div>
+
+  <h4>3 · Blame for the outputs</h4>
+  <div class="eq" style="text-align:left">
+    <span class="q">blame</span><sub><i>o</i>1</sub> = (<i>o</i><sub>1</sub> − <i>t</i><sub>1</sub>) × <i>o</i><sub>1</sub> × (1 − <i>o</i><sub>1</sub>)<br>
+    <span class="q">blame</span><sub><i>o</i>2</sub> = (<i>o</i><sub>2</sub> − <i>t</i><sub>2</sub>) × <i>o</i><sub>2</sub> × (1 − <i>o</i><sub>2</sub>)</div>
+
+  <h4>4 · Blame for the hidden neurons <span class="muted">(using the old weights)</span></h4>
+  <div class="eq" style="text-align:left">
+    <span class="q">blame</span><sub><i>h</i>1</sub> = (<span class="q">blame</span><sub><i>o</i>1</sub> × <i>w</i><sub>5</sub> + <span class="q">blame</span><sub><i>o</i>2</sub> × <i>w</i><sub>7</sub>) × <i>h</i><sub>1</sub> × (1 − <i>h</i><sub>1</sub>)<br>
+    <span class="q">blame</span><sub><i>h</i>2</sub> = (<span class="q">blame</span><sub><i>o</i>1</sub> × <i>w</i><sub>6</sub> + <span class="q">blame</span><sub><i>o</i>2</sub> × <i>w</i><sub>8</sub>) × <i>h</i><sub>2</sub> × (1 − <i>h</i><sub>2</sub>)</div>
+
+  <h4>5 · Update every weight</h4>
+  <div class="eq" style="text-align:left">
+    new <i>w</i><sub>1</sub> = <i>w</i><sub>1</sub> − <span class="q">rate</span> × <span class="q">blame</span><sub><i>h</i>1</sub> × <i>x</i><sub>1</sub> &nbsp;&nbsp;&nbsp; new <i>w</i><sub>5</sub> = <i>w</i><sub>5</sub> − <span class="q">rate</span> × <span class="q">blame</span><sub><i>o</i>1</sub> × <i>h</i><sub>1</sub><br>
+    new <i>w</i><sub>2</sub> = <i>w</i><sub>2</sub> − <span class="q">rate</span> × <span class="q">blame</span><sub><i>h</i>1</sub> × <i>x</i><sub>2</sub> &nbsp;&nbsp;&nbsp; new <i>w</i><sub>6</sub> = <i>w</i><sub>6</sub> − <span class="q">rate</span> × <span class="q">blame</span><sub><i>o</i>1</sub> × <i>h</i><sub>2</sub><br>
+    new <i>w</i><sub>3</sub> = <i>w</i><sub>3</sub> − <span class="q">rate</span> × <span class="q">blame</span><sub><i>h</i>2</sub> × <i>x</i><sub>1</sub> &nbsp;&nbsp;&nbsp; new <i>w</i><sub>7</sub> = <i>w</i><sub>7</sub> − <span class="q">rate</span> × <span class="q">blame</span><sub><i>o</i>2</sub> × <i>h</i><sub>1</sub><br>
+    new <i>w</i><sub>4</sub> = <i>w</i><sub>4</sub> − <span class="q">rate</span> × <span class="q">blame</span><sub><i>h</i>2</sub> × <i>x</i><sub>2</sub> &nbsp;&nbsp;&nbsp; new <i>w</i><sub>8</sub> = <i>w</i><sub>8</sub> − <span class="q">rate</span> × <span class="q">blame</span><sub><i>o</i>2</sub> × <i>h</i><sub>2</sub></div>
+
+  <h4>6 · Stop?</h4>
+  <p>Repeat from step 1 until every output is within the acceptable deviation of its target, or the epoch limit is reached.</p>
+
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="appB.html"><span class="dir">Previous</span>Appendix B: Glossary</a><a class="next" href="terms.html"><span class="dir">Next</span>Index</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

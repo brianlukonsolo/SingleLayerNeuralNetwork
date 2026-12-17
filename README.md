@@ -302,9 +302,12 @@ New to neural networks, or put off by the symbols? **[Neural Networks from Scrat
 - 🧭 **Twelve short chapters in four parts**, from "what is a neuron?" through the forward pass, the error, slopes, blame and weight updates, to the training loop and the matching Java code.
 - 🎯 **Exercises with worked answers**, five projects to try, a glossary, a one-page formula sheet and an index.
 - 📖 **Laid out like a printed book**: a 7 × 10 inch page, running heads, and clickable contents, cross-references, index and bookmarks.
+- 🌐 **A web edition with a live network.** The same book as web pages, for phones and desktops, with a dark mode. Its **live network** page runs this program in the browser: change the inputs, targets or learning rate, then play the training back one epoch at a time, with every calculation worked out as in the book.
 
 > [!TIP]
 > 🛠️ The book is built from [`docs/course/course.src.html`](docs/course/course.src.html). To rebuild the PDF after editing it, run `python docs/course/build.py` (needs Microsoft Edge, plus `pip install pymupdf pyphen`); it also redraws the cover and the preview above. `python docs/course/make_figures.py` redraws the figures.
+>
+> 🌐 `python docs/course/build_web.py` rebuilds the web edition from the same source (plain Python, nothing to install). To read it on your own machine, run `python -m http.server --directory docs` and open <http://localhost:8000>. GitHub Pages can serve it straight from the `docs` folder.
 
 ## 📁 Project structure
 
@@ -312,7 +315,11 @@ New to neural networks, or put off by the symbols? **[Neural Networks from Scrat
 SingleLayerNeuralNetwork/
 ├── 📘 docs/
 │   ├── neural-network-course.pdf   The e-book
-│   └── course/                     Its source, figures and build scripts
+│   ├── index.html                  Home page of the web edition
+│   ├── playground.html             The live network
+│   ├── book/                       One web page per chapter
+│   ├── web/                        The site's styles, scripts and images
+│   └── course/                     The book's source, figures and build scripts
 ├── 🖼️ assets/
 │   ├── banner-light.svg / banner-dark.svg   The header of this README
 │   ├── logo.svg                    Square project logo

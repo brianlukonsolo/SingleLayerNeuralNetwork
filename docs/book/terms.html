@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index | Neural Networks from Scratch</title>
+<meta name="description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<meta name="author" content="Brian Lukonsolo">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Index | Neural Networks from Scratch">
+<meta property="og:description" content="A hands-on course in plain algebra: learn exactly how a small neural network learns, one multiplication at a time, and watch it train in your browser.">
+<link rel="icon" href="../web/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/site.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<script src="../web/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <button class="bar-menu" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+  <a class="bar-title" href="../index.html">Neural Networks from Scratch</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="../playground.html">Live network</a>
+    <a href="../neural-network-course.pdf">PDF</a>
+    <button class="bar-theme" type="button">Dark mode</button>
+  </nav>
+</header>
+<div class="frame has-side">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<a class="sidebar-home" href="../index.html">Neural Networks from Scratch</a>
+<a class="row live-link" href="../playground.html"><span class="t">The live network</span></a>
+<a class="row bm" href="howto.html"><span class="t">How to use this book</span></a>
+<div class="grp"><span class="pnum">Part I</span> Getting started</div>
+<a class="row" href="ch1.html"><span class="num">1</span><span class="t">The big picture</span></a>
+<a class="row" href="ch2.html"><span class="num">2</span><span class="t">Meet the program</span></a>
+<div class="grp"><span class="pnum">Part II</span> Running the network forwards</div>
+<a class="row" href="ch3.html"><span class="num">3</span><span class="t">The sigmoid function</span></a>
+<a class="row" href="ch4.html"><span class="num">4</span><span class="t">The forward pass</span></a>
+<a class="row" href="ch5.html"><span class="num">5</span><span class="t">Measuring the error</span></a>
+<div class="grp"><span class="pnum">Part III</span> Learning by backpropagation</div>
+<a class="row" href="ch6.html"><span class="num">6</span><span class="t">Slopes</span></a>
+<a class="row" href="ch7.html"><span class="num">7</span><span class="t">Blame for the output neurons</span></a>
+<a class="row" href="ch8.html"><span class="num">8</span><span class="t">Blame for the hidden neurons</span></a>
+<a class="row" href="ch9.html"><span class="num">9</span><span class="t">Updating the weights</span></a>
+<a class="row" href="ch10.html"><span class="num">10</span><span class="t">The training loop</span></a>
+<div class="grp"><span class="pnum">Part IV</span> Putting it together</div>
+<a class="row" href="ch11.html"><span class="num">11</span><span class="t">From algebra to Java</span></a>
+<a class="row" href="ch12.html"><span class="num">12</span><span class="t">Projects</span></a>
+<a class="row bm" href="answers.html"><span class="t">Answers to the exercises</span></a>
+<a class="row" href="appA.html"><span class="num">A</span><span class="t">Symbol translator</span></a>
+<a class="row" href="appB.html"><span class="num">B</span><span class="t">Glossary</span></a>
+<a class="row" href="appC.html"><span class="num">C</span><span class="t">Formula sheet</span></a>
+<a class="row bm" href="terms.html" aria-current="page"><span class="t">Index</span></a>
+</nav>
+<div class="scrim" hidden></div>
+<main id="main">
+<article class="page back back index" id="top" data-page="index">
+  <header class="chead"><h2>Index</h2><div class="crule"></div></header>
+  <nav class="ixcols"><div class="ixl">A</div>
+<p>Acceptable deviation, <a href="ch2.html#ix19">Ch.&nbsp;2</a></p>
+<p>Activation function, <span class="see">see</span> Sigmoid function</p>
+<div class="ixl">B</div>
+<p>Backpropagation, <a href="ch1.html#ix16">Ch.&nbsp;1</a></p>
+<p>Bias, <a href="ch1.html#ix6">Ch.&nbsp;1</a></p>
+<p class="sub">learning the biases, <a href="ch12.html#ix50">Ch.&nbsp;12</a></p>
+<p>Blame</p>
+<p class="sub">of an output neuron, <a href="ch7.html#ix38">Ch.&nbsp;7</a></p>
+<p class="sub">of a hidden neuron, <a href="ch8.html#ix40">Ch.&nbsp;8</a></p>
+<div class="ixl">C</div>
+<p>Chain rule, <a href="ch6.html#ix37">Ch.&nbsp;6</a></p>
+<p class="sub">in textbook symbols, <a href="appA.html#ix52">App.&nbsp;A</a></p>
+<p>Cost, <span class="see">see</span> Error</p>
+<div class="ixl">D</div>
+<p>Delta, <span class="see">see</span> Blame</p>
+<p>Derivative, <span class="see">see</span> Slope</p>
+<div class="ixl">E</div>
+<p>e (the number), <a href="howto.html#ix3">Intro</a></p>
+<p>Epoch, <a href="ch1.html#ix15">Ch.&nbsp;1</a></p>
+<p>Epoch limit, <a href="ch2.html#ix20">Ch.&nbsp;2</a></p>
+<p>Error, <a href="ch5.html#ix28">Ch.&nbsp;5</a></p>
+<p class="sub">why it is squared, <a href="ch5.html#ix29">Ch.&nbsp;5</a></p>
+<p class="sub">why it is halved, <a href="ch5.html#ix30">Ch.&nbsp;5</a></p>
+<p>Eta (η), <span class="see">see</span> Learning rate</p>
+<div class="ixl">F</div>
+<p>Forward pass, <a href="ch4.html#ix27">Ch.&nbsp;4</a></p>
+<div class="ixl">G</div>
+<p>Gradient, <span class="see">see</span> Slope</p>
+<p>Gradient descent, <span class="see">see</span> Weight update</p>
+<div class="ixl">H</div>
+<p>Hidden layer, <span class="see">see</span> Hidden neuron</p>
+<p>Hidden neuron, <a href="ch1.html#ix11">Ch.&nbsp;1</a></p>
+<div class="ixl">I</div>
+<p>Input, <a href="ch1.html#ix10">Ch.&nbsp;1</a></p>
+<div class="ixl">J</div>
+<p>Java code, <a href="ch11.html#ix48">Ch.&nbsp;11</a></p>
+<div class="ixl">L</div>
+<p>Layer, <a href="ch1.html#ix9">Ch.&nbsp;1</a></p>
+<p>Learning rate, <a href="ch9.html#ix43">Ch.&nbsp;9</a></p>
+<p class="sub">choosing, <a href="ch10.html#ix45">Ch.&nbsp;10</a></p>
+<p>Log detail, <a href="ch2.html#ix22">Ch.&nbsp;2</a></p>
+<p>Loss, <span class="see">see</span> Error</p>
+<div class="ixl">N</div>
+<p>Net input, <span class="see">see</span> Total (of a neuron)</p>
+<p>Neuron, <a href="ch1.html#ix4">Ch.&nbsp;1</a></p>
+<div class="ixl">O</div>
+<p>Output, <a href="ch1.html#ix12">Ch.&nbsp;1</a></p>
+<p>Overshooting, <a href="ch10.html#ix46">Ch.&nbsp;10</a></p>
+<div class="ixl">P</div>
+<p>Program</p>
+<p class="sub">running, <a href="ch2.html#ix17">Ch.&nbsp;2</a></p>
+<p class="sub">reading the output, <a href="ch2.html#ix18">Ch.&nbsp;2</a></p>
+<div class="ixl">R</div>
+<p>Rate, <span class="see">see</span> Learning rate</p>
+<p>Rounding, <a href="howto.html#ix2">Intro</a></p>
+<div class="ixl">S</div>
+<p>Saturation, <a href="ch10.html#ix47">Ch.&nbsp;10</a></p>
+<p>Scientific notation, <a href="ch2.html#ix21">Ch.&nbsp;2</a></p>
+<p>Sigma (σ), <span class="see">see</span> Sigmoid function</p>
+<p>Sigmoid function, <a href="ch1.html#ix8">Ch.&nbsp;1</a>, <a href="ch3.html#ix23">Ch.&nbsp;3</a></p>
+<p class="sub">working out by hand, <a href="ch3.html#ix24">Ch.&nbsp;3</a></p>
+<p class="sub">why it stays between 0 and 1, <a href="ch3.html#ix25">Ch.&nbsp;3</a></p>
+<p class="sub">slope of, <a href="ch6.html#ix35">Ch.&nbsp;6</a></p>
+<p>Slope, <a href="ch6.html#ix32">Ch.&nbsp;6</a></p>
+<p class="sub">by nudging, <a href="ch6.html#ix33">Ch.&nbsp;6</a></p>
+<p class="sub">of the sigmoid, <a href="ch6.html#ix34">Ch.&nbsp;6</a></p>
+<p class="sub">of the error, <a href="ch6.html#ix36">Ch.&nbsp;6</a></p>
+<p class="sub">from blame, <a href="ch7.html#ix39">Ch.&nbsp;7</a></p>
+<p>Spreadsheet, <a href="howto.html#ix1">Intro</a>, <a href="ch12.html#ix49">Ch.&nbsp;12</a></p>
+<p>Stopping rule, <a href="ch5.html#ix31">Ch.&nbsp;5</a></p>
+<p>Symbols, textbook, <a href="appA.html#ix51">App.&nbsp;A</a></p>
+<div class="ixl">T</div>
+<p>Target, <a href="ch1.html#ix13">Ch.&nbsp;1</a></p>
+<p class="sub">must lie between 0 and 1, <a href="ch3.html#ix26">Ch.&nbsp;3</a></p>
+<p>Total (of a neuron), <a href="ch1.html#ix7">Ch.&nbsp;1</a></p>
+<p>Training loop, <a href="ch10.html#ix44">Ch.&nbsp;10</a></p>
+<div class="ixl">W</div>
+<p>Weight, <a href="ch1.html#ix5">Ch.&nbsp;1</a></p>
+<p class="sub">numbering, <a href="ch1.html#ix14">Ch.&nbsp;1</a></p>
+<p>Weight update, <a href="ch9.html#ix42">Ch.&nbsp;9</a></p>
+<p class="sub">uses the old weights, <a href="ch8.html#ix41">Ch.&nbsp;8</a></p></nav>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="appC.html"><span class="dir">Previous</span>Appendix C: Formula sheet</a><a class="next" href="../playground.html"><span class="dir">Next</span>The live network</a></nav>
+<footer class="foot">
+  <p>Neural Networks from Scratch, created by Brian Lukonsolo. Copyright © 2026 Brian Lukonsolo. All rights reserved.</p>
+  <p><a href="../neural-network-course.pdf">Download the PDF</a> <a href="https://github.com/brianlukonsolo/SingleLayerNeuralNetwork">Source code on GitHub</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>
