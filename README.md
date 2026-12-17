@@ -21,7 +21,7 @@
   <a href="#-using-the-program">Usage</a> •
   <a href="#-example-run">Example</a> •
   <a href="#-how-it-learns">How it learns</a> •
-  <a href="#-the-course">Course</a> •
+  <a href="#-the-book">Book</a> •
   <a href="#-project-structure">Structure</a> •
   <a href="#-customising">Customising</a>
 </p>
@@ -34,7 +34,7 @@ A personal Java project for experimenting with artificial neural networks. The n
 
 You give it two input numbers and the two output numbers you'd like it to produce. It then adjusts its weights, epoch after epoch, until its outputs land close enough to your targets, and it reports every step so you can see the learning happen.
 
-📘 Want to understand every number it prints? Work through the free **[plain-algebra course](#-the-course)**: no Greek letters, just school algebra and a calculator.
+📘 Want to understand every number it prints? Read the e-book **[Neural Networks from Scratch](#-the-book)**, a hands-on course in plain algebra: no Greek letters, just school algebra and a calculator.
 
 ## ✨ Features
 
@@ -243,7 +243,7 @@ The worked example, with the suggested answers and the default settings:
 
 ## 🔬 How it learns
 
-Every **epoch** runs one round of the classic backpropagation recipe. The formulas are written in plain algebra, just like in [the course](#-the-course): `×` means multiply, and the number in a name such as `w5` or `h1` is part of the name, not a power.
+Every **epoch** runs one round of the classic backpropagation recipe. The formulas are written in plain algebra, just like in [the book](#-the-book): `×` means multiply, and the number in a name such as `w5` or `h1` is part of the name, not a power.
 
 **1. ➡️ Forward pass.** Each neuron multiplies its inputs by their weights, adds them up together with its layer's bias (that sum is the neuron's *total*), and squashes the total with the sigmoid function:
 
@@ -289,28 +289,29 @@ for example:   new w5 = w5 - rate × blame_o1 × h1
 </p>
 <p align="center"><sub><b>Figure 3.</b> How quickly the outputs approach their targets on the worked example. With the default learning rate of 40.5 the network is close enough after 66 epochs; with the tutorial's rate of 0.5 it takes 5,500. Data produced by this program.</sub></p>
 
-## 📘 The course
+## 📘 The book
 
-New to neural networks, or put off by the symbols? **[Neural Networks from Scratch](docs/neural-network-course.pdf)** is a free 33-page course (PDF) that teaches exactly how this program learns, using nothing more than school algebra and a calculator.
+New to neural networks, or put off by the symbols? **[Neural Networks from Scratch: A Hands-On Course in Plain Algebra](docs/neural-network-course.pdf)** is a 51-page e-book (PDF) that teaches exactly how this program learns, using nothing more than school algebra and a calculator.
 
 <p align="center">
-  <a href="docs/neural-network-course.pdf"><img src="docs/course/preview.png" alt="Three pages of the course: the cover, Module 4 on the forward pass with worked calculations, and the one-page formula sheet" width="100%"></a>
+  <a href="docs/neural-network-course.pdf"><img src="docs/course/preview.png" alt="Three pages of the book: the cover, the opening page of Chapter 4 on the forward pass with worked calculations, and the one-page formula sheet" width="100%"></a>
 </p>
 
 - ✍️ **No scary symbols.** No σ, Σ, δ, η or ∂. Every formula is written in plain algebra, with words such as *sigmoid*, *blame*, *slope* and *rate*. A translator at the back maps the textbook symbols to plain words.
 - 🧮 **Every number by hand.** You work out the first epoch yourself, step by step, and check each result against the program's output.
-- 🧭 **Twelve short modules**, from "what is a neuron?" through the forward pass, the error, slopes, blame and weight updates, to the training loop and the matching Java code.
-- 🎯 **Exercises with worked answers**, five projects to try, a glossary and a one-page formula sheet.
+- 🧭 **Twelve short chapters in four parts**, from "what is a neuron?" through the forward pass, the error, slopes, blame and weight updates, to the training loop and the matching Java code.
+- 🎯 **Exercises with worked answers**, five projects to try, a glossary, a one-page formula sheet and an index.
+- 📖 **Laid out like a printed book**: a 7 × 10 inch page, running heads, and clickable contents, cross-references, index and bookmarks.
 
 > [!TIP]
-> 🛠️ The course is built from [`docs/course/course.src.html`](docs/course/course.src.html). To rebuild the PDF after editing it, run `python docs/course/build.py` (needs Microsoft Edge, plus `pip install pymupdf pypdf`). `python docs/course/make_figures.py` redraws its figures.
+> 🛠️ The book is built from [`docs/course/course.src.html`](docs/course/course.src.html). To rebuild the PDF after editing it, run `python docs/course/build.py` (needs Microsoft Edge, plus `pip install pymupdf pyphen`); it also redraws the cover and the preview above. `python docs/course/make_figures.py` redraws the figures.
 
 ## 📁 Project structure
 
 ```text
 SingleLayerNeuralNetwork/
 ├── 📘 docs/
-│   ├── neural-network-course.pdf   The course
+│   ├── neural-network-course.pdf   The e-book
 │   └── course/                     Its source, figures and build scripts
 ├── 🖼️ assets/
 │   ├── banner-light.svg / banner-dark.svg   The header of this README

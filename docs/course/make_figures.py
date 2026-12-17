@@ -187,8 +187,46 @@ def error_hill():
     return slope
 
 
+# ------------------------------------------------------------------ cover art (light lines for the dark cover)
+
+def cover_art():
+    navy, line, soft = "#14213A", "#9DB0C9", "#B9C6D8"
+    fig = plt.figure(figsize=(7.2, 3.5), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-1.5, 4.7); ax.set_ylim(-0.75, 1.95); ax.set_aspect("equal"); ax.axis("off")
+    xs = np.linspace(-1.5, 4.7, 400)
+    curve = -0.5 + 2.15 / (1 + np.exp(-(xs - 1.6) * 2.1))
+    ax.plot(xs, curve, color=BLUE, lw=9, alpha=0.07, solid_capstyle="round", zorder=0)
+    ax.plot(xs, curve, color=BLUE, lw=1.8, alpha=0.45, zorder=0)
+    pos = {"x1": (0, 1.2), "x2": (0, 0), "h1": (1.6, 1.2), "h2": (1.6, 0), "o1": (3.2, 1.2), "o2": (3.2, 0)}
+    weights = [("x1", "h1", "0.15"), ("x2", "h1", "0.20"), ("x1", "h2", "0.25"), ("x2", "h2", "0.30"),
+               ("h1", "o1", "0.40"), ("h2", "o1", "0.45"), ("h1", "o2", "0.50"), ("h2", "o2", "0.55")]
+    for a, b, w in weights:
+        (x0, y0), (x1, y1) = pos[a], pos[b]
+        ax.plot([x0, x1], [y0, y1], color=line, lw=1.3, alpha=0.7, zorder=1)
+        t = 0.3 if y0 == y1 else 0.27
+        ax.text(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, w, fontsize=9.5, color="#8EA2BD", ha="center", va="center",
+                zorder=2, bbox=dict(boxstyle="round,pad=0.18", fc=navy, ec="none"))
+    styles = {"x": ("#1E2F4D", "#C9D4E3"), "h": (BLUE, "#9CC5F5"), "o": (ORANGE, "#F9B38E")}
+    for name, (x, y) in pos.items():
+        face, edge = styles[name[0]]
+        ax.add_patch(Circle((x, y), 0.3, fc=face, ec=edge, lw=1.8, zorder=3))
+        ax.text(x, y - 0.01, f"${name[0]}_{name[1]}$", fontsize=18, color="white", ha="center", va="center", zorder=4)
+    for (x, y), value in (((0, 1.2), "0.05"), ((0, 0), "0.10")):
+        ax.add_patch(FancyArrowPatch((x - 0.78, y), (x - 0.33, y), arrowstyle="-|>", mutation_scale=10, color=soft, lw=1.1))
+        ax.text(x - 0.84, y, value, fontsize=12, color=soft, ha="right", va="center")
+    for (x, y), value in (((3.2, 1.2), "0.01"), ((3.2, 0), "0.99")):
+        ax.add_patch(FancyArrowPatch((x + 0.33, y), (x + 0.78, y), arrowstyle="-|>", mutation_scale=10, color=soft, lw=1.1))
+        ax.text(x + 0.84, y, value, fontsize=12, color=soft, ha="left", va="center")
+    ax.text(-1.06, 1.62, "inputs", fontsize=10.5, color="#8EA2BD", ha="center", style="italic")
+    ax.text(4.26, -0.45, "targets", fontsize=10.5, color="#8EA2BD", ha="center", style="italic")
+    fig.savefig(OUT / "cover-art.svg", metadata={"Date": None, "Creator": None}, transparent=True)
+    plt.close(fig)
+
+
 sigmoid_curve()
 forward_pass()
 backward_pass()
 error_hill()
+cover_art()
 print("written:", sorted(p.name for p in OUT.glob("*.svg")))
