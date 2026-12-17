@@ -120,6 +120,7 @@
   // ---------------------------------------------------------------- showing one epoch
 
   function show(n) {
+    n = Math.max(0, Math.min(run.epochs, n | 0));  // always a real epoch of this run
     cursor = n;
     var snap = run.history[n];
     diagram.show(snap, settings);
@@ -342,16 +343,18 @@
   // ---------------------------------------------------------------- playing the run back
 
   function play() {
-    if (cursor >= run.epochs) show(0);
+    if (cursor >= run.epochs) show(0);              // at the end, Play starts the run again
     playing = true;
     $("play").textContent = "Pause";
     var speed = Math.max(15, run.epochs / 4);      // a whole run takes about four seconds
-    var position = cursor, previous = performance.now();
+    // The clock starts at the first frame's own timestamp. A frame's timestamp can be a little earlier than
+    // performance.now() was when Play was pressed, which would make the first step negative.
+    var position = cursor, previous = null;
     var tick = function (now) {
       if (!playing) return;
-      position += (now - previous) / 1000 * speed;
+      if (previous !== null) position += Math.max(0, now - previous) / 1000 * speed;
       previous = now;
-      var n = Math.min(run.epochs, Math.floor(position));
+      var n = Math.max(0, Math.min(run.epochs, Math.floor(position)));
       if (n !== cursor) show(n);
       if (n >= run.epochs) { stop(); return; }
       frame = requestAnimationFrame(tick);
