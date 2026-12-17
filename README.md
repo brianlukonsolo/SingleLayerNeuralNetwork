@@ -21,6 +21,7 @@
   <a href="#-using-the-program">Usage</a> •
   <a href="#-example-run">Example</a> •
   <a href="#-how-it-learns">How it learns</a> •
+  <a href="#-the-course">Course</a> •
   <a href="#-project-structure">Structure</a> •
   <a href="#-customising">Customising</a>
 </p>
@@ -32,6 +33,8 @@
 A personal Java project for experimenting with artificial neural networks. The network has an **input layer**, one **hidden layer** and an **output layer**, and it learns using **backpropagation** and **gradient descent**.
 
 You give it two input numbers and the two output numbers you'd like it to produce. It then adjusts its weights, epoch after epoch, until its outputs land close enough to your targets, and it reports every step so you can see the learning happen.
+
+📘 Want to understand every number it prints? Work through the free **[plain-algebra course](#-the-course)**: no Greek letters, just school algebra and a calculator.
 
 ## ✨ Features
 
@@ -55,11 +58,11 @@ Every solid arrow is a **weight**, and the network learns by adjusting those eig
 
 | Weight | Connects | Starting value |
 |---|---|---|
-| $w_1$, $w_2$ | $x_1$, $x_2$ → $h_1$ | `0.15`, `0.20` |
-| $w_3$, $w_4$ | $x_1$, $x_2$ → $h_2$ | `0.25`, `0.30` |
-| $w_5$, $w_6$ | $h_1$, $h_2$ → $o_1$ | `0.40`, `0.45` |
-| $w_7$, $w_8$ | $h_1$, $h_2$ → $o_2$ | `0.50`, `0.55` |
-| $b_1$ / $b_2$ | hidden layer / output layer | `0.35` / `0.60` |
+| w1, w2 | x1, x2 → h1 | `0.15`, `0.20` |
+| w3, w4 | x1, x2 → h2 | `0.25`, `0.30` |
+| w5, w6 | h1, h2 → o1 | `0.40`, `0.45` |
+| w7, w8 | h1, h2 → o2 | `0.50`, `0.55` |
+| b1 / b2 | hidden layer / output layer | `0.35` / `0.60` |
 
 ## 🚀 Quick start
 
@@ -127,7 +130,7 @@ Answer `y` at step 5 to fine-tune training:
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Learning rate** $\eta$ | `40.5` | How big a step each weight takes per epoch. Bigger usually means faster, but it can overshoot. |
+| **Learning rate** | `40.5` | How big a step each weight takes per epoch. Bigger usually means faster, but it can overshoot. |
 | **Acceptable deviation** | `0.01` | Training succeeds when **every** output is within ± this amount of its **target**. |
 | **Epoch limit** | `10000` | A safety net: the maximum number of epochs before the network gives up. |
 | **Log detail** | `1` | `1` = one table row per epoch; `2` = full detail, including the hidden-layer outputs and every weight. |
@@ -240,50 +243,75 @@ The worked example, with the suggested answers and the default settings:
 
 ## 🔬 How it learns
 
-Every **epoch** runs one round of the classic backpropagation recipe.
+Every **epoch** runs one round of the classic backpropagation recipe. The formulas are written in plain algebra, just like in [the course](#-the-course): `×` means multiply, and the number in a name such as `w5` or `h1` is part of the name, not a power.
 
-**1. ➡️ Forward pass.** Each neuron adds up its weighted inputs plus its layer's bias, then squashes the total with the logistic sigmoid:
+**1. ➡️ Forward pass.** Each neuron multiplies its inputs by their weights, adds them up together with its layer's bias (that sum is the neuron's *total*), and squashes the total with the sigmoid function:
 
-```math
-h_j = \sigma\Big(\sum_i w_{ji}\,x_i + b_1\Big), \qquad
-o_k = \sigma\Big(\sum_j w_{kj}\,h_j + b_2\Big), \qquad
-\sigma(z) = \frac{1}{1 + e^{-z}}
+```text
+sigmoid(z) = 1 / (1 + e^(-z))
+
+h1 = sigmoid(w1 × x1 + w2 × x2 + b1)        o1 = sigmoid(w5 × h1 + w6 × h2 + b2)
+h2 = sigmoid(w3 × x1 + w4 × x2 + b1)        o2 = sigmoid(w7 × h1 + w8 × h2 + b2)
 ```
 
-**2. 📏 Measure the error.** The total error sums the squared distance of every output from its target:
+**2. 📏 Measure the error.** Take each output's distance from its target, square it, halve it, and add up the results:
 
-```math
-E = \sum_k \tfrac{1}{2}\,(t_k - o_k)^2
+```text
+E = 0.5 × (t1 - o1)² + 0.5 × (t2 - o2)²
 ```
 
-**3. ⬅️ Backpropagate.** Work out each neuron's share of the blame, its *delta* $\delta$. The hidden deltas use the output weights as they were *before* this epoch's update:
+**3. ⬅️ Share out the blame.** Work out how much each neuron is to blame for the error (textbooks and the code call this its *delta*). An output neuron compares itself with its target. A hidden neuron collects blame from the outputs it feeds, using the output weights as they were *before* this epoch's update:
 
-```math
-\delta_k = (o_k - t_k)\,o_k\,(1 - o_k), \qquad
-\delta_j = \Big(\sum_k \delta_k\,w_{kj}\Big)\,h_j\,(1 - h_j)
+```text
+blame_o1 = (o1 - t1) × o1 × (1 - o1)
+blame_o2 = (o2 - t2) × o2 × (1 - o2)
+
+blame_h1 = (blame_o1 × w5 + blame_o2 × w7) × h1 × (1 - h1)
+blame_h2 = (blame_o1 × w6 + blame_o2 × w8) × h2 × (1 - h2)
 ```
 
-**4. 🔧 Update the weights.** Nudge every weight downhill, scaled by the learning rate $\eta$:
+**4. 🔧 Update the weights.** Every weight takes a step downhill, sized by the learning rate:
 
-```math
-w_{kj} \leftarrow w_{kj} - \eta\,\delta_k\,h_j, \qquad
-w_{ji} \leftarrow w_{ji} - \eta\,\delta_j\,x_i
+```text
+new weight = weight - rate × (blame of the neuron it feeds) × (value coming in along it)
+
+for example:   new w5 = w5 - rate × blame_o1 × h1
+               new w1 = w1 - rate × blame_h1 × x1
 ```
 
-**5. 🔁 Repeat** until every output is within the acceptable deviation, $|o_k - t_k| < 0.01$, or the epoch limit is reached.
+**5. 🔁 Repeat** until every output is within the acceptable deviation (`0.01`) of its target, or the epoch limit is reached.
 
 > [!NOTE]
 > 🔒 As in the worked example this project is based on, the biases stay fixed. Only the eight weights learn.
 
 <p align="center">
-  <img src="assets/training-error.svg" alt="Log-log plot of the largest deviation from the targets against the epoch, for learning rates 40.5 and 0.5. Both fall below the 0.01 tolerance line: the first at epoch 66, the second at epoch 5,500." width="88%">
+  <img src="assets/training-error.svg" alt="Log-log plot of the largest distance between an output and its target against the epoch, for learning rates 40.5 and 0.5. Both fall below the 0.01 tolerance line: the first at epoch 66, the second at epoch 5,500." width="88%">
 </p>
-<p align="center"><sub><b>Figure 3.</b> How quickly the outputs approach their targets on the worked example. With the default learning rate (η = 40.5) the network reaches the tolerance in 66 epochs; with the tutorial's η = 0.5 it takes 5,500. Data produced by this program.</sub></p>
+<p align="center"><sub><b>Figure 3.</b> How quickly the outputs approach their targets on the worked example. With the default learning rate of 40.5 the network is close enough after 66 epochs; with the tutorial's rate of 0.5 it takes 5,500. Data produced by this program.</sub></p>
+
+## 📘 The course
+
+New to neural networks, or put off by the symbols? **[Neural Networks from Scratch](docs/neural-network-course.pdf)** is a free 33-page course (PDF) that teaches exactly how this program learns, using nothing more than school algebra and a calculator.
+
+<p align="center">
+  <a href="docs/neural-network-course.pdf"><img src="docs/course/preview.png" alt="Three pages of the course: the cover, Module 4 on the forward pass with worked calculations, and the one-page formula sheet" width="100%"></a>
+</p>
+
+- ✍️ **No scary symbols.** No σ, Σ, δ, η or ∂. Every formula is written in plain algebra, with words such as *sigmoid*, *blame*, *slope* and *rate*. A translator at the back maps the textbook symbols to plain words.
+- 🧮 **Every number by hand.** You work out the first epoch yourself, step by step, and check each result against the program's output.
+- 🧭 **Twelve short modules**, from "what is a neuron?" through the forward pass, the error, slopes, blame and weight updates, to the training loop and the matching Java code.
+- 🎯 **Exercises with worked answers**, five projects to try, a glossary and a one-page formula sheet.
+
+> [!TIP]
+> 🛠️ The course is built from [`docs/course/course.src.html`](docs/course/course.src.html). To rebuild the PDF after editing it, run `python docs/course/build.py` (needs Microsoft Edge, plus `pip install pymupdf pypdf`). `python docs/course/make_figures.py` redraws its figures.
 
 ## 📁 Project structure
 
 ```text
 SingleLayerNeuralNetwork/
+├── 📘 docs/
+│   ├── neural-network-course.pdf   The course
+│   └── course/                     Its source, figures and build scripts
 ├── 🖼️ assets/
 │   ├── banner-light.svg / banner-dark.svg   The header of this README
 │   ├── logo.svg                    Square project logo

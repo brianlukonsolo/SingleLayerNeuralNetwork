@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neural Networks from Scratch: a plain-algebra course</title>
+<meta name="author" content="Brian Lukonsolo">
+<style>
+@page {
+  size: A4;
+  margin: 21mm 19mm 22mm 19mm;
+  @top-left { content: "Neural Networks from Scratch"; font: 8.5pt "Segoe UI", sans-serif; color: #8A94A3; }
+  @top-right { content: "Plain-algebra edition"; font: 8.5pt "Segoe UI", sans-serif; color: #8A94A3; }
+  @bottom-center { content: counter(page); font: 9pt "Segoe UI", sans-serif; color: #5B6778; }
+}
+@page :first {
+  margin: 0;
+  @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; }
+}
+:root {
+  --ink: #1B2A41; --muted: #5B6778; --faint: #9AA4B2; --rule: #DDE2E8;
+  --blue: #257de0; --blue-bg: #EEF5FD; --green: #1E8A4C; --green-bg: #EDF7F1;
+  --orange: #C9531A; --orange-bg: #FDF1EA; --code-bg: #1C2128;
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10.6pt/1.52 Cambria, Georgia, serif; color: var(--ink); hyphens: auto; }
+h1, h2, h3, h4, .label, .toc, th, .caption, .box-title, .cover { font-family: "Segoe UI", sans-serif; }
+h2 { font-size: 20pt; font-weight: 600; margin: 0 0 4mm; line-height: 1.2; letter-spacing: -0.2pt; }
+h3 { font-size: 12.5pt; font-weight: 600; margin: 7mm 0 2mm; break-after: avoid; }
+h4 { font-size: 10.6pt; font-weight: 600; margin: 4mm 0 1mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+a { color: inherit; text-decoration: none; }
+code, pre, .mono { font-family: Consolas, monospace; }
+code { font-size: 9.4pt; background: #F1F3F6; padding: 0.2mm 1mm; border-radius: 1mm; }
+sub, sup { font-size: 72%; line-height: 0; }
+.q { font-style: normal; }
+i { font-family: Cambria, Georgia, serif; font-style: italic; }
+
+section.chapter { break-before: page; }
+.label { font-size: 9pt; font-weight: 600; letter-spacing: 1.6pt; text-transform: uppercase; color: var(--blue); margin-bottom: 1.5mm; }
+.goals { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 2.5mm 0 1mm; margin: 0 0 5mm; }
+.goals .label { color: var(--muted); }
+
+.eq { font-family: Cambria, Georgia, serif; font-size: 12.2pt; text-align: center; margin: 3.5mm 0 4mm;
+      padding: 2.8mm 4mm; background: #F6F8FA; border-radius: 2mm; break-inside: avoid; }
+.eq .note { display: block; font: italic 9.6pt Cambria, serif; color: var(--muted); margin-top: 1mm; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 0.8mm; }
+.frac > span:first-child { border-bottom: 1px solid var(--ink); padding: 0 1.5mm 0.3mm; }
+.frac > span:last-child { padding: 0.3mm 1.5mm 0; }
+
+.key, .try, .warn { border-radius: 2mm; padding: 3mm 4.5mm 1.5mm; margin: 4mm 0; break-inside: avoid; }
+.box-title { font-size: 9pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; margin-bottom: 1.2mm; }
+.key { background: var(--blue-bg); border-left: 1.2mm solid var(--blue); }
+.key .box-title { color: var(--blue); }
+.try { background: var(--green-bg); border-left: 1.2mm solid var(--green); }
+.try .box-title { color: var(--green); }
+.warn { background: var(--orange-bg); border-left: 1.2mm solid var(--orange); }
+.warn .box-title { color: var(--orange); }
+.try ol { padding-left: 0; list-style: none; }
+.try li { margin-bottom: 1.8mm; }
+.try .n { font: 600 9.4pt "Segoe UI", sans-serif; color: var(--green); margin-right: 1.5mm; }
+
+pre.term { background: var(--code-bg); color: #ADBAC7; font-size: 8.4pt; line-height: 1.35; padding: 3mm 4mm;
+           border-radius: 2mm; margin: 3mm 0 4mm; white-space: pre; break-inside: avoid; overflow: hidden; }
+pre.term .dim { color: #768390; }
+pre.code { background: #F6F8FA; border: 1px solid var(--rule); font-size: 8.8pt; line-height: 1.4; padding: 2.5mm 4mm;
+           border-radius: 2mm; margin: 2mm 0 4mm; white-space: pre; break-inside: avoid; }
+pre.code .c { color: #6A737D; font-style: italic; }
+pre.code .k { color: #A0306E; }
+
+table { border-collapse: collapse; width: 100%; margin: 3mm 0 4.5mm; break-inside: avoid; font-size: 10pt; }
+th { font-size: 8.6pt; font-weight: 600; text-align: left; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6pt;
+     border-bottom: 1.2px solid var(--ink); padding: 1.5mm 2mm; }
+td { border-bottom: 1px solid var(--rule); padding: 1.6mm 2mm; vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.res { font-weight: 700; text-align: right; white-space: nowrap; }
+table.calc td:first-child { white-space: nowrap; }
+tr.total td { border-top: 1.2px solid var(--ink); font-weight: 700; }
+
+figure { margin: 4mm 0 5mm; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; }
+.caption { font-size: 8.8pt; color: var(--muted); margin-top: 1.5mm; text-align: left; line-height: 1.4; }
+.caption b { color: var(--ink); }
+
+.side { display: flex; gap: 7mm; align-items: flex-start; }
+.side > figure { flex: 0 0 64mm; margin: 0; }
+.side > div { flex: 1; }
+
+.cover { height: 297mm; box-sizing: border-box; padding: 34mm 24mm 24mm; display: flex; flex-direction: column;
+         background: linear-gradient(#FFFFFF, #FFFFFF); position: relative; }
+.cover .grid { position: absolute; inset: 0; background-image:
+   linear-gradient(#EEF1F5 1px, transparent 1px), linear-gradient(90deg, #EEF1F5 1px, transparent 1px);
+   background-size: 6mm 6mm; opacity: 0.8; z-index: 0;
+   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%); }
+.cover > * { position: relative; z-index: 1; }
+.cover .kicker { font-size: 10pt; font-weight: 600; letter-spacing: 2.4pt; text-transform: uppercase; color: var(--blue); }
+.cover h1 { font: 400 40pt/1.08 Cambria, Georgia, serif; margin: 5mm 0 6mm; letter-spacing: -0.5pt; }
+.cover .sub { font: italic 15pt/1.4 Cambria, serif; color: var(--muted); max-width: 140mm; }
+.cover .rule { width: 60mm; border-top: 1.4px solid var(--blue); margin: 9mm 0; }
+.cover .logo { width: 30mm; margin-bottom: 14mm; }
+.cover figure { margin: auto 0 0; }
+.cover .meta { display: flex; justify-content: space-between; font-size: 9.5pt; color: var(--muted); margin-top: 10mm;
+               border-top: 1px solid var(--rule); padding-top: 3mm; }
+
+.toc { margin-top: 4mm; }
+.toc a { display: flex; align-items: baseline; padding: 1.7mm 0; border-bottom: 1px dotted var(--rule); font-size: 10.5pt; }
+.toc a .num { width: 9mm; color: var(--blue); font-weight: 600; }
+.toc a .t { flex: 1; }
+.toc a .d { color: var(--muted); font-size: 9pt; margin-left: 2mm; flex: 2; }
+.toc a .pg { width: 10mm; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc .part { font-size: 8.6pt; font-weight: 600; letter-spacing: 1.4pt; text-transform: uppercase; color: var(--muted); margin: 5mm 0 1mm; }
+
+.two { columns: 2; column-gap: 8mm; }
+.answers h4 { color: var(--green); margin: 3.2mm 0 1mm; }
+.answers .two p { margin: 0 0 1.6mm; line-height: 1.45; }
+.answers .two { font-size: 9.1pt; }
+.small { font-size: 9.4pt; }
+.keep { break-inside: avoid; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<div class="cover">
+  <div class="grid"></div>
+  <img class="logo" src="../../assets/logo.svg" alt="">
+  <div class="kicker">A hands-on course · Plain-algebra edition</div>
+  <h1>Neural Networks<br>from Scratch</h1>
+  <div class="sub">Learn how a neural network learns, one multiplication at a time, using the Single Layer Neural Network program and nothing more than school algebra and a calculator.</div>
+  <div class="rule"></div>
+  <figure><img src="figures/forward-pass.svg" alt="" style="width:150mm"></figure>
+  <div class="meta"><span>Brian Lukonsolo</span><span>For version 2.0 of the program</span></div>
+</div>
+
+<!-- ============================================================ CONTENTS -->
+<section class="chapter" id="contents">
+  <div class="label">Contents</div>
+  <h2>What you will learn</h2>
+  <div class="toc">
+    <div class="part">Getting started</div>
+    <a href="#start"><span class="num">0</span><span class="t">Before you start</span><span class="d">What you need; how to read the maths</span><span class="pg" data-for="start"></span></a>
+    <a href="#m1"><span class="num">1</span><span class="t">The big picture</span><span class="d">Neurons, weights, biases and layers</span><span class="pg" data-for="m1"></span></a>
+    <a href="#m2"><span class="num">2</span><span class="t">Meet the program</span><span class="d">Running it and reading its output</span><span class="pg" data-for="m2"></span></a>
+    <div class="part">Running the network forwards</div>
+    <a href="#m3"><span class="num">3</span><span class="t">The sigmoid function</span><span class="d">Squashing any number into 0 to 1</span><span class="pg" data-for="m3"></span></a>
+    <a href="#m4"><span class="num">4</span><span class="t">The forward pass</span><span class="d">From inputs to outputs, by hand</span><span class="pg" data-for="m4"></span></a>
+    <a href="#m5"><span class="num">5</span><span class="t">Measuring the error</span><span class="d">One number for "how wrong"</span><span class="pg" data-for="m5"></span></a>
+    <div class="part">Learning: backpropagation</div>
+    <a href="#m6"><span class="num">6</span><span class="t">Slopes</span><span class="d">How a small change ripples through</span><span class="pg" data-for="m6"></span></a>
+    <a href="#m7"><span class="num">7</span><span class="t">Blame for the output neurons</span><span class="d">Who is responsible for the error?</span><span class="pg" data-for="m7"></span></a>
+    <a href="#m8"><span class="num">8</span><span class="t">Blame for the hidden neurons</span><span class="d">Passing the blame backwards</span><span class="pg" data-for="m8"></span></a>
+    <a href="#m9"><span class="num">9</span><span class="t">Updating the weights</span><span class="d">One rule for all eight weights</span><span class="pg" data-for="m9"></span></a>
+    <a href="#m10"><span class="num">10</span><span class="t">The training loop</span><span class="d">Epochs, stopping and the learning rate</span><span class="pg" data-for="m10"></span></a>
+    <div class="part">Putting it together</div>
+    <a href="#m11"><span class="num">11</span><span class="t">From algebra to Java</span><span class="d">Where each formula lives in the code</span><span class="pg" data-for="m11"></span></a>
+    <a href="#m12"><span class="num">12</span><span class="t">Projects</span><span class="d">Experiments to try on your own</span><span class="pg" data-for="m12"></span></a>
+    <a href="#answers"><span class="num">&nbsp;</span><span class="t">Answers to the exercises</span><span class="d"></span><span class="pg" data-for="answers"></span></a>
+    <a href="#appA"><span class="num">A</span><span class="t">Symbol translator</span><span class="d">Textbook symbols in plain words</span><span class="pg" data-for="appA"></span></a>
+    <a href="#appB"><span class="num">B</span><span class="t">Glossary</span><span class="d"></span><span class="pg" data-for="appB"></span></a>
+    <a href="#appC"><span class="num">C</span><span class="t">Formula sheet</span><span class="d">Everything on one page</span><span class="pg" data-for="appC"></span></a>
+  </div>
+</section>
+
+<!-- ============================================================ 0 BEFORE YOU START -->
+<section class="chapter" id="start">
+  <div class="label">Module 0</div>
+  <h2>Before you start</h2>
+
+  <p>This course teaches you exactly how a small neural network learns. There is no hand-waving: you will compute every number yourself and check it against the program. Most books write this subject in dense symbols such as σ, Σ, δ, η and ∂. This course doesn't. Every formula is written in ordinary algebra, with words where words are clearer. If you later read a textbook, <a href="#appA"><b>Appendix A</b></a> translates its symbols into the language used here.</p>
+
+  <h3>What you need</h3>
+  <ul>
+    <li><b>School algebra.</b> Adding, multiplying, brackets, and substituting numbers into a formula.</li>
+    <li><b>A calculator with an <code>e<sup>x</sup></code> key</b>, or a spreadsheet, where <code>=EXP(-0.3775)</code> computes <i>e</i><sup>−0.3775</sup>.</li>
+    <li><b>The program</b>, to check your answers. Module 2 shows you how to run it.</li>
+    <li><b>About six hours</b>, spread across the 12 modules. Each module ends with exercises; the answers are at the back.</li>
+  </ul>
+
+  <h3>How to read the maths</h3>
+  <p>Only a handful of conventions are used, and here they all are.</p>
+  <table>
+    <tr><th style="width:34%">When you see</th><th>It means</th></tr>
+    <tr><td>@w1, @x2, @h1, @o2</td><td>Names of numbers. The small number is just part of the name: @x1 ("x one") and @x2 ("x two") are two different values. It is not a power and not a multiplication.</td></tr>
+    <tr><td>@w1 × @x1</td><td>Multiply. We always write the × sign, so nothing is hidden.</td></tr>
+    <tr><td>3<sup>2</sup>, (@t1 − @o1)<sup>2</sup></td><td>Squared: the number times itself. (@t1 − @o1)<sup>2</sup> = (@t1 − @o1) × (@t1 − @o1).</td></tr>
+    <tr><td><i>e</i></td><td>A fixed number, about 2.71828, like π is about 3.14159. It turns up naturally whenever things grow or shrink smoothly.</td></tr>
+    <tr><td><i>e</i><sup>−<i>z</i></sup></td><td>"<i>e</i> to the power minus <i>z</i>", which equals 1 ÷ <i>e</i><sup><i>z</i></sup>. Your calculator's <code>e<sup>x</sup></code> key works it out: type −0.3775, then press <code>e<sup>x</sup></code>.</td></tr>
+    <tr><td>@sigmoid(@z)</td><td>A named formula (a <i>function</i>). Put a number in the brackets and the formula gives a number back, just like √9 gives 3. Module 3 defines it.</td></tr>
+    <tr><td>new @w5 = …</td><td>Work out the right-hand side with the current values, then replace the old @w5 with the result.</td></tr>
+    <tr><td>@blame_o1, @slope_h1</td><td>Named quantities, written as words so they are easy to remember. The small label says which neuron they belong to.</td></tr>
+  </table>
+
+  <div class="key">
+    <div class="box-title">Keep your digits</div>
+    <p>The pages show results rounded to 7 decimal places. When you calculate, keep the full value on your calculator (or in a spreadsheet cell) and round only at the end. Otherwise small rounding errors add up and your last digits will differ from the program's.</p>
+  </div>
+
+  <h3>The boxes in this course</h3>
+  <div class="key"><div class="box-title">Key idea</div><p>The one thing to remember from a section.</p></div>
+  <div class="try"><div class="box-title">Try it</div><p>Exercises for you. Answers are at the back of the course.</p></div>
+  <div class="warn"><div class="box-title">Watch out</div><p>A common mistake, or a subtle point.</p></div>
+</section>
+
+<!-- ============================================================ 1 THE BIG PICTURE -->
+<section class="chapter" id="m1">
+  <div class="label">Module 1</div>
+  <h2>The big picture</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>What a neuron does, in one sentence.</li><li>The parts of our network and the names we give them.</li><li>What "learning" means for a network.</li></ul></div>
+
+  <h3>A neuron is a tiny formula</h3>
+  <p>An artificial neuron takes some numbers in, and gives one number out. It does this in two steps:</p>
+  <ol>
+    <li><b>Add up.</b> Multiply each incoming number by a <b>weight</b>, add the results together, and add one more number called the <b>bias</b>. We call the result the neuron's <b>total</b>.</li>
+    <li><b>Squash.</b> Feed the total into the <b>sigmoid function</b>, which turns any number into a number between 0 and 1. That is the neuron's <b>output</b>.</li>
+  </ol>
+  <p>A weight says how much one input matters to the neuron. A big positive weight means "this input pushes my output up a lot"; a negative weight means "this input pushes my output down". The bias is a fixed nudge that the neuron adds no matter what its inputs are.</p>
+
+  <h3>Our network</h3>
+  <p>Neurons are arranged in <b>layers</b>. Our network has three: two <b>inputs</b>, two <b>hidden</b> neurons and two <b>outputs</b>, so it is called a 2–2–2 network. Every neuron in one layer is connected to every neuron in the next, and each connection has its own weight.</p>
+
+  <figure>
+    <img src="../../assets/network-architecture.svg" alt="The 2-2-2 network" style="width:88%">
+    <div class="caption"><b>Figure 1.1</b> The network with its starting weights. Solid arrows are the eight weights the network learns; dashed arrows are the two biases, which stay fixed. The numbers on the left are the inputs, and the numbers on the right are the targets the outputs should learn to produce.</div>
+  </figure>
+
+  <table>
+    <tr><th style="width:18%">Name</th><th>What it is</th><th class="num" style="width:22%">Starting value</th></tr>
+    <tr><td>@x1, @x2</td><td>The two <b>inputs</b>: numbers you type in</td><td class="num">0.05, 0.10</td></tr>
+    <tr><td>@h1, @h2</td><td>The outputs of the two <b>hidden</b> neurons</td><td class="num">worked out</td></tr>
+    <tr><td>@o1, @o2</td><td>The network's two <b>outputs</b></td><td class="num">worked out</td></tr>
+    <tr><td>@t1, @t2</td><td>The <b>targets</b>: what you want @o1 and @o2 to become</td><td class="num">0.01, 0.99</td></tr>
+    <tr><td>@w1 … @w4</td><td>Weights from the inputs to the hidden neurons</td><td class="num">0.15, 0.20, 0.25, 0.30</td></tr>
+    <tr><td>@w5 … @w8</td><td>Weights from the hidden neurons to the outputs</td><td class="num">0.40, 0.45, 0.50, 0.55</td></tr>
+    <tr><td>@b1, @b2</td><td>The <b>biases</b> of the hidden layer and the output layer</td><td class="num">0.35, 0.60</td></tr>
+  </table>
+
+  <p>The weights are numbered in a fixed pattern. @w1 and @w2 feed @h1 (from @x1 and @x2), @w3 and @w4 feed @h2. Then @w5 and @w6 feed @o1 (from @h1 and @h2), and @w7 and @w8 feed @o2.</p>
+
+  <h3>What "learning" means</h3>
+  <p>With its starting weights, the network's outputs are nowhere near the targets: it produces 0.7514 where we want 0.01. <b>Learning</b> means adjusting the eight weights, a little at a time, until the outputs are close enough to the targets. Each round of adjustment is called an <b>epoch</b>. The method for deciding how to adjust each weight is called <b>backpropagation</b>, and by Module 9 you will be able to do it by hand.</p>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>A neural network is a formula with adjustable numbers (the weights). Learning means finding weights that make the formula give the answers you want.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">1.1</span>Which weight connects @x2 to @h1? Which neuron does @w7 feed, and where does its input come from?</li>
+    <li><span class="n">1.2</span>How many weights would a network with 3 inputs, 2 hidden neurons and 2 outputs have? <span class="muted">(Every neuron connects to every neuron in the next layer.)</span></li>
+    <li><span class="n">1.3</span>Why do you think the inputs @x1 and @x2 have no weights going <i>into</i> them?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 2 MEET THE PROGRAM -->
+<section class="chapter" id="m2">
+  <div class="label">Module 2</div>
+  <h2>Meet the program</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>How to run the program and answer its questions.</li><li>What every part of its output means.</li></ul></div>
+
+  <h3>Running it</h3>
+  <p>You need Java 8 or newer. From the project folder, run the ready-made program:</p>
+  <pre class="code">java -jar out/artifacts/SingleLayerNeuralNetwork_jar/SingleLayerNeuralNetwork.jar</pre>
+  <p>The program asks for the inputs, the targets, and whether you want to change the training settings. Each question shows a suggested answer in [brackets]; <b>press Enter to accept it</b>. Pressing Enter at every question runs the example used throughout this course.</p>
+
+  <div class="side">
+    <figure>
+      <img src="../../assets/terminal-demo.png" alt="A complete run of the program" style="width:64mm">
+      <div class="caption"><b>Figure 2.1</b> A complete run. Rows for epochs 6 to 61 are left out of the picture.</div>
+    </figure>
+    <div>
+      <h4>Reading the output, from the top</h4>
+      <p><b>Network</b> describes the network: 2 inputs, 2 hidden neurons, 2 outputs, the sigmoid function, 8 weights and the two biases.</p>
+      <p><b>Configuration</b> is where you answer the questions.</p>
+      <p><b>Setup</b> repeats your answers and the training settings: the learning rate (Module 10), the acceptable deviation (how close is "close enough") and the epoch limit (when to give up).</p>
+      <p><b>Training</b> prints one row per epoch:</p>
+      <ul class="small">
+        <li><b>o1, o2</b>: the outputs after that epoch.</li>
+        <li><b>Total error</b>: one number for how wrong the outputs are (Module 5). It is written in scientific notation: <code>2.9837e-01</code> means 2.9837 × 10<sup>−1</sup> = 0.29837.</li>
+        <li><b>Max |o-t|</b>: the largest distance between an output and its target. Training stops when this drops below the acceptable deviation.</li>
+        <li><b>Progress</b>: a bar that fills as that distance shrinks towards the acceptable deviation.</li>
+      </ul>
+      <p><b>Result</b> compares each output with its target.</p>
+      <p><b>Learned weights</b> lists every weight's starting value, final value and change.</p>
+    </div>
+  </div>
+
+  <h3>Seeing every number</h3>
+  <p>Answer <code>y</code> to "Change training settings?" and choose log detail <code>2</code> (full). Each epoch then shows the hidden outputs @h1 and @h2 and all eight weights as well. You will use this to check your hand calculations.</p>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">2.1</span>Run the program and press Enter at every question. How many epochs does training take? What is @o1 at the end?</li>
+    <li><span class="n">2.2</span>Run it again with targets 0.2 and 0.8 (and the suggested inputs). How many epochs does it take now?</li>
+    <li><span class="n">2.3</span>What is <code>9.3820e-05</code> as an ordinary decimal?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 3 SIGMOID -->
+<section class="chapter" id="m3">
+  <div class="label">Module 3</div>
+  <h2>The sigmoid function</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>The formula every neuron uses to produce its output.</li><li>How to calculate it by hand.</li><li>Why outputs always stay between 0 and 1.</li></ul></div>
+
+  <p>Every neuron in our network ends with the same step: it takes its total and squashes it with the <b>sigmoid function</b>:</p>
+  <div class="eq">@sigmoid(@z) = <span class="frac"><span>1</span><span>1 + <i>e</i><sup>−<i>z</i></sup></span></span>
+    <span class="note">z is the neuron's total; the answer is the neuron's output</span></div>
+
+  <h3>Working it out by hand</h3>
+  <p>Take @z = 0.3775 (you will see in Module 4 that this is the total of @h1). Work from the inside out:</p>
+  <table class="calc">
+    <tr><th>Step</th><th>Calculation</th><th class="num">Result</th></tr>
+    <tr><td>1. Power of <i>e</i></td><td><i>e</i><sup>−0.3775</sup> (type −0.3775, press <code>e<sup>x</sup></code>)</td><td class="res">0.6855732</td></tr>
+    <tr><td>2. Add 1</td><td>1 + 0.6855732</td><td class="res">1.6855732</td></tr>
+    <tr><td>3. Divide 1 by it</td><td>1 ÷ 1.6855732</td><td class="res">0.5932700</td></tr>
+  </table>
+  <p>So @sigmoid(0.3775) = 0.5932700. In a spreadsheet, the whole thing is <code>=1/(1+EXP(-0.3775))</code>.</p>
+
+  <figure>
+    <img src="figures/sigmoid.svg" alt="The sigmoid curve" style="width:92%">
+    <div class="caption"><b>Figure 3.1</b> The sigmoid function. Whatever goes in, what comes out lies between 0 and 1. A total of 0 gives exactly 0.5; big positive totals give outputs close to 1, and big negative totals give outputs close to 0.</div>
+  </figure>
+
+  <h3>Why the output is always between 0 and 1</h3>
+  <p><i>e</i><sup>−<i>z</i></sup> is always a positive number, never zero or negative. So the bottom of the fraction, 1 + <i>e</i><sup>−<i>z</i></sup>, is always bigger than 1, and 1 divided by something bigger than 1 is always less than 1. And because everything is positive, the answer is always more than 0.</p>
+  <table>
+    <tr><th>Total <i>z</i></th><th class="num">−6</th><th class="num">−2</th><th class="num">−1</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">6</th></tr>
+    <tr><td>@sigmoid(@z)</td><td class="num">0.0025</td><td class="num">0.1192</td><td class="num">0.2689</td><td class="num">0.5000</td><td class="num">0.7311</td><td class="num">0.8808</td><td class="num">0.9975</td></tr>
+  </table>
+
+  <div class="warn"><div class="box-title">Watch out</div>
+    <p>This is why <b>targets must lie strictly between 0 and 1</b>. If you ask for a target of 1.2, no weights can ever produce it: the network edges closer and closer to 1 but never arrives, and training stops at the epoch limit. The program warns you when this happens.</p></div>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>The sigmoid turns a neuron's total into an output between 0 and 1. Bigger totals give outputs nearer 1; smaller totals give outputs nearer 0.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">3.1</span>Work out @sigmoid(0.3925), step by step as in the table above. (It is the output of @h2.)</li>
+    <li><span class="n">3.2</span>Work out @sigmoid(−0.3775). Compare it with 1 − @sigmoid(0.3775). What do you notice?</li>
+    <li><span class="n">3.3</span>Without calculating, which is bigger: @sigmoid(5) or @sigmoid(50)? Can either equal 1?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 4 FORWARD PASS -->
+<section class="chapter" id="m4">
+  <div class="label">Module 4</div>
+  <h2>The forward pass</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>How the inputs travel through the network to become outputs.</li><li>The full calculation for all four neurons.</li></ul></div>
+
+  <p>The <b>forward pass</b> runs the network: start with the inputs, work out the hidden neurons, then use those to work out the outputs. Each neuron does the same two steps from Module 1: add up, then squash.</p>
+
+  <h3>The hidden neurons</h3>
+  <div class="eq">@total_h1 = @w1 × @x1 + @w2 × @x2 + @b1 <br> @h1 = @sigmoid(@total_h1)</div>
+  <table class="calc">
+    <tr><th>Neuron</th><th>Calculation</th><th class="num">Total</th><th class="num">Output</th></tr>
+    <tr><td>@h1</td><td>0.15 × 0.05 + 0.20 × 0.10 + 0.35 = 0.0075 + 0.02 + 0.35</td><td class="num">0.3775</td><td class="res">0.5932700</td></tr>
+    <tr><td>@h2</td><td>0.25 × 0.05 + 0.30 × 0.10 + 0.35 = 0.0125 + 0.03 + 0.35</td><td class="num">0.3925</td><td class="res">0.5968844</td></tr>
+  </table>
+  <p>(@h2 uses its own weights: @total_h2 = @w3 × @x1 + @w4 × @x2 + @b1.)</p>
+
+  <h3>The output neurons</h3>
+  <p>The output neurons do exactly the same thing, but their inputs are the hidden outputs @h1 and @h2, and they use the output bias @b2:</p>
+  <div class="eq">@total_o1 = @w5 × @h1 + @w6 × @h2 + @b2 <br> @o1 = @sigmoid(@total_o1)</div>
+  <table class="calc">
+    <tr><th>Neuron</th><th>Calculation</th><th class="num">Total</th><th class="num">Output</th></tr>
+    <tr><td>@o1</td><td>0.40 × 0.5932700 + 0.45 × 0.5968844 + 0.60</td><td class="num">1.1059060</td><td class="res">0.7513651</td></tr>
+    <tr><td>@o2</td><td>0.50 × 0.5932700 + 0.55 × 0.5968844 + 0.60</td><td class="num">1.2249214</td><td class="res">0.7729285</td></tr>
+  </table>
+
+  <figure>
+    <img src="figures/forward-pass.svg" alt="Forward pass with numbers" style="width:100%">
+    <div class="caption"><b>Figure 4.1</b> The forward pass with the starting weights. Each neuron adds up its weighted inputs and its bias (the total), then applies the sigmoid (the output).</div>
+  </figure>
+
+  <div class="try"><div class="box-title">Check with the program</div>
+  <p>Choose full log detail (Module 2). Epoch 0 shows exactly these values:</p>
+<pre class="term"><span class="dim">  ──── </span>Epoch 0 (start)   <span class="dim">total error</span> 2.9837e-01   <span class="dim">max |o-t|</span> 0.741365
+<span class="dim">    outputs   o = </span>[0.751365, 0.772928]
+<span class="dim">    hidden    h = </span>[0.593270, 0.596884]</pre></div>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>The forward pass is just the same small formula, applied neuron by neuron, layer by layer: <b>total = weights × inputs, added up, plus the bias</b>; <b>output = @sigmoid(total)</b>.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">4.1</span>Work through @o2 yourself, starting from @h1 and @h2. Do you get 0.7729285?</li>
+    <li><span class="n">4.2</span>Suppose @x1 were 1 instead of 0.05 (with @x2 still 0.10). What would @total_h1 and @h1 be?</li>
+    <li><span class="n">4.3</span>Write the formula for @total_o2 using weight and neuron names, like the one for @total_o1 above.</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 5 ERROR -->
+<section class="chapter" id="m5">
+  <div class="label">Module 5</div>
+  <h2>Measuring the error</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>How to turn "how wrong" into one number, the total error @E.</li><li>Why it is squared and halved.</li></ul></div>
+
+  <p>The outputs are @o1 = 0.7513651 and @o2 = 0.7729285, but we want 0.01 and 0.99. To improve the network, we first need to measure how wrong it is. For each output, take the difference from its target, square it, and halve it. Then add the results together:</p>
+  <div class="eq">@E1 = 0.5 × (@t1 − @o1)<sup>2</sup> &nbsp;&nbsp;&nbsp; @E2 = 0.5 × (@t2 − @o2)<sup>2</sup> <br> @E = @E1 + @E2
+    <span class="note">E is the total error</span></div>
+
+  <table class="calc">
+    <tr><th>Output</th><th>Difference</th><th>Squared, then halved</th><th class="num">Error</th></tr>
+    <tr><td>@o1</td><td>0.01 − 0.7513651 = −0.7413651</td><td>0.5 × 0.5496222</td><td class="res">0.2748111</td></tr>
+    <tr><td>@o2</td><td>0.99 − 0.7729285 = 0.2170715</td><td>0.5 × 0.0471201</td><td class="res">0.0235600</td></tr>
+    <tr class="total"><td colspan="3">Total error @E</td><td class="res">0.2983711</td></tr>
+  </table>
+  <p>The program prints this as <code>2.9837e-01</code> in the epoch 0 row. Most of the error comes from @o1, which is much further from its target.</p>
+
+  <h3>Why square it?</h3>
+  <ul>
+    <li><b>No cancelling out.</b> The difference for @o1 is negative and the one for @o2 is positive. If we just added them, they would partly cancel and hide how wrong the network is. Squaring makes every error positive.</li>
+    <li><b>Big misses count more.</b> A difference of 0.2 gives 0.04, but a difference of 0.6 gives 0.36: three times the miss, nine times the error. So training concentrates on the worst outputs first.</li>
+    <li><b>Zero means perfect.</b> @E is 0 only when every output equals its target exactly.</li>
+  </ul>
+
+  <h3>Why halve it?</h3>
+  <p>Only for convenience. In Module 6 you will see that the half cancels out a 2 that appears when we ask how fast the error changes, which keeps the formulas tidy. Halving every error does not change which weights are better; it just scales the numbers.</p>
+
+  <div class="warn"><div class="box-title">Watch out</div>
+    <p>The <b>stopping rule</b> is not based on @E. Training stops when <b>every</b> output is within the acceptable deviation (0.01 by default) of its target. That is the "Max |o-t|" column: the largest distance between an output and its target, ignoring the minus sign.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">5.1</span>Check @E2 yourself: 0.5 × (0.99 − 0.7729285)<sup>2</sup>.</li>
+    <li><span class="n">5.2</span>After one epoch with learning rate 0.5, the outputs are 0.742088 and 0.775285. What is the total error now? Did it go down?</li>
+    <li><span class="n">5.3</span>Which change reduces @E more: moving @o1 from 0.75 to 0.65, or moving @o2 from 0.77 to 0.87?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 6 SLOPES -->
+<section class="chapter" id="m6">
+  <div class="label">Module 6</div>
+  <h2>Slopes: how a small change ripples through</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>What the slope of the error is, and why it tells us how to change a weight.</li><li>Two shortcuts that make slopes easy to compute.</li><li>How to chain slopes together.</li></ul></div>
+
+  <h3>The question we want to answer</h3>
+  <p>We want to change each weight so that the error @E goes down. For any one weight, say @w5, we ask: <b>if I make @w5 a tiny bit bigger, does the error go up or down, and by how much?</b> The answer is called the <b>slope</b> of the error for @w5:</p>
+  <div class="eq">slope for @w5 = <span class="frac"><span>change in @E</span><span>change in @w5</span></span>
+    <span class="note">for a very small change in w₅, with everything else kept the same</span></div>
+  <ul>
+    <li>A <b>positive</b> slope means "increasing @w5 increases the error", so we should <b>decrease</b> @w5.</li>
+    <li>A <b>negative</b> slope means "increasing @w5 decreases the error", so we should <b>increase</b> @w5.</li>
+    <li>A <b>big</b> slope means the error is very sensitive to @w5; a slope near 0 means @w5 barely matters right now.</li>
+  </ul>
+
+  <figure>
+    <img src="figures/error-hill.svg" alt="The error as a function of w5" style="width:82%">
+    <div class="caption"><b>Figure 6.1</b> The total error for different values of @w5, with every other weight kept at its starting value. At @w5 = 0.40 the curve slopes upwards (slope 0.0822), so we move @w5 down, which is downhill. The learning rate (Module 10) sets how far we step: a rate of 0.5 takes a tiny step, and a rate of 40.5 a giant one.</div>
+  </figure>
+
+  <h3>Finding a slope by nudging</h3>
+  <p>You can always find a slope by experiment: nudge the value by a tiny amount, recompute, and divide the change in the result by the nudge. Try it on the sigmoid of @h1. Its total is 0.3775; nudge it up by 0.0001:</p>
+  <table class="calc">
+    <tr><td>@sigmoid(0.3776) − @sigmoid(0.3775)</td><td>0.5932941 − 0.5932700</td><td class="res">0.0000241</td></tr>
+    <tr><td>Divide by the nudge</td><td>0.0000241 ÷ 0.0001</td><td class="res">0.2413</td></tr>
+  </table>
+
+  <h3>Shortcut 1: the slope of the sigmoid</h3>
+  <p>The sigmoid has a remarkable property: its slope can be worked out from its <b>output</b> alone. If a neuron's output is @y, then:</p>
+  <div class="eq">slope of the sigmoid = @y × (1 − @y)</div>
+  <p>Check: @h1 = 0.5932700, so 0.5932700 × (1 − 0.5932700) = 0.5932700 × 0.4067300 = <b>0.2413007</b>, which matches the nudge experiment. No more nudging needed.</p>
+
+  <h3>Shortcut 2: the slope of the error for an output</h3>
+  <p>If @o1 rises by a tiny amount, @E1 = 0.5 × (@t1 − @o1)<sup>2</sup> changes by (@o1 − @t1) times that amount. (This is where the half helps: without it, there would be an extra 2.)</p>
+  <div class="eq">slope of @E for @o1 = @o1 − @t1 = 0.7513651 − 0.01 = 0.7413651</div>
+  <p>It is positive because @o1 is above its target: raising @o1 further makes things worse.</p>
+
+  <h3>Chaining slopes together</h3>
+  <p>A change in @w5 does not reach the error directly. It travels through a chain of steps, and each step scales it:</p>
+  <table class="calc">
+    <tr><th>Step</th><th>How the step scales a small change</th><th class="num">Scale</th></tr>
+    <tr><td>@w5 → @total_o1</td><td>@total_o1 contains @w5 × @h1, so it changes by @h1 times as much</td><td class="num">0.5932700</td></tr>
+    <tr><td>@total_o1 → @o1</td><td>the slope of the sigmoid (shortcut 1): @o1 × (1 − @o1)</td><td class="num">0.1868156</td></tr>
+    <tr><td>@o1 → @E</td><td>the slope of the error (shortcut 2): @o1 − @t1</td><td class="num">0.7413651</td></tr>
+    <tr class="total"><td colspan="2">Slope for @w5 = multiply them all together</td><td class="res">0.0821670</td></tr>
+  </table>
+  <p>This is the <b>chain rule</b>, in plain words: <b>when a change passes through several steps, multiply the scales of the steps</b>. You can check the answer by nudging @w5 from 0.40 to 0.4001 and recomputing the error: it rises by 0.0000082, which is 0.0821670 × 0.0001.</p>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>The slope tells us which way to move a weight, and how much the error cares about it. To get the slope of a weight, multiply the scales of every step between the weight and the error.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">6.1</span>Use shortcut 1 to find the slope of the sigmoid at @o2 = 0.7729285.</li>
+    <li><span class="n">6.2</span>Find the slope for @w6 using a chain like the one above. (@w6 multiplies @h2, not @h1.)</li>
+    <li><span class="n">6.3</span>A neuron's output is 0.9999. What is the slope of its sigmoid? What does that mean for learning?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 7 OUTPUT BLAME -->
+<section class="chapter" id="m7">
+  <div class="label">Module 7</div>
+  <h2>Blame for the output neurons</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>The "blame" of a neuron: the shared part of every slope through it.</li><li>The blame of @o1 and @o2, worked out.</li></ul></div>
+
+  <p>Look again at the chain for @w5 from Module 6. The last two scales, (@o1 − @t1) and @o1 × (1 − @o1), have nothing to do with @w5 itself; they belong to the neuron @o1. The chain for @w6 has exactly the same two scales. So we compute them once, multiply them together, and call the result the <b>blame</b> of the neuron:</p>
+  <div class="eq">@blame_o1 = (@o1 − @t1) × @o1 × (1 − @o1)
+    <span class="note">how far off the output is  ×  how sensitive the output is</span></div>
+  <p>The blame says how much the error would change if the neuron's total went up by a tiny amount. Textbooks call it the neuron's <i>delta</i> (written δ); the Java code calls it <code>delta</code> too.</p>
+
+  <table class="calc">
+    <tr><th>Neuron</th><th>Off by</th><th>Sensitivity</th><th class="num">Blame</th></tr>
+    <tr><td>@o1</td><td>0.7513651 − 0.01 = 0.7413651</td><td>0.7513651 × 0.2486349 = 0.1868156</td><td class="res">0.1384986</td></tr>
+    <tr><td>@o2</td><td>0.7729285 − 0.99 = −0.2170715</td><td>0.7729285 × 0.2270715 = 0.1755101</td><td class="res">−0.0380982</td></tr>
+  </table>
+
+  <h3>Reading the sign</h3>
+  <ul>
+    <li><b>@blame_o1 is positive</b> because @o1 is too high (0.7514, but we want 0.01). To fix it, the total going into @o1 must go down.</li>
+    <li><b>@blame_o2 is negative</b> because @o2 is too low (0.7729, but we want 0.99). Its total must go up.</li>
+  </ul>
+
+  <h3>From blame to slopes</h3>
+  <p>With the blame in hand, the slope for any weight going into the neuron is one multiplication: the blame times the value travelling along that weight.</p>
+  <div class="eq">slope for @w5 = @blame_o1 × @h1 = 0.1384986 × 0.5932700 = 0.0821670</div>
+  <p>That is the same answer as the long chain in Module 6, with much less work.</p>
+
+  <figure>
+    <img src="figures/backward-pass.svg" alt="Blame flowing backwards" style="width:100%">
+    <div class="caption"><b>Figure 7.1</b> The backward pass. Each output is compared with its target to give its blame, and the blame is then passed backwards to the hidden neurons along the same weights (Module 8).</div>
+  </figure>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">7.1</span>Recompute @blame_o2 yourself. Keep all the digits.</li>
+    <li><span class="n">7.2</span>Use the blame to find the slopes for @w7 and @w8. Which way will each weight move?</li>
+    <li><span class="n">7.3</span>If an output exactly equalled its target, what would its blame be?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 8 HIDDEN BLAME -->
+<section class="chapter" id="m8">
+  <div class="label">Module 8</div>
+  <h2>Blame for the hidden neurons</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>Why hidden neurons have no target, and how they get blame anyway.</li><li>The blame of @h1 and @h2, worked out.</li></ul></div>
+
+  <p>Hidden neurons have no target of their own, so we cannot compare them with anything. But they <b>feed</b> the output neurons, so they share responsibility for the outputs' errors. @h1 reaches @o1 through @w5 and reaches @o2 through @w7. A change in @h1 therefore affects the error through two routes, and we add them up:</p>
+  <div class="eq">@blame_h1 = (@blame_o1 × @w5 + @blame_o2 × @w7) × @h1 × (1 − @h1)
+    <span class="note">blame passed back along each weight, added up  ×  how sensitive h₁ is</span></div>
+  <div class="eq">@blame_h2 = (@blame_o1 × @w6 + @blame_o2 × @w8) × @h2 × (1 − @h2)</div>
+  <p>Each route carries the output's blame, scaled by the weight of the connection: a strong connection passes back a lot of blame, and a weak one passes back little.</p>
+
+  <table class="calc">
+    <tr><th>Neuron</th><th>Blame passed back</th><th>Sensitivity</th><th class="num">Blame</th></tr>
+    <tr><td>@h1</td><td>0.1384986 × 0.40 + (−0.0380982) × 0.50<br>= 0.0553994 − 0.0190491 = 0.0363503</td><td>0.5932700 × 0.4067300<br>= 0.2413007</td><td class="res">0.0087714</td></tr>
+    <tr><td>@h2</td><td>0.1384986 × 0.45 + (−0.0380982) × 0.55<br>= 0.0623244 − 0.0209540 = 0.0413703</td><td>0.5968844 × 0.4031156<br>= 0.2406134</td><td class="res">0.0099543</td></tr>
+  </table>
+  <p>Notice how the two outputs pull in opposite directions: @o1 wants the hidden outputs lower, and @o2 wants them higher. @o1's blame is bigger, so it wins, and both hidden blames end up positive.</p>
+
+  <div class="warn"><div class="box-title">Watch out: use the old weights</div>
+    <p>Compute <b>all</b> the blames before changing <b>any</b> weight. The hidden blames must use @w5 to @w8 as they were at the start of the epoch (0.40, 0.45, 0.50, 0.55). Version 1 of this program mixed up two of these weights (@w6 and @w7) at this step, so its hidden neurons were given the wrong blame.</p></div>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>Blame flows backwards. A hidden neuron's blame is the blame of every neuron it feeds, scaled by the connecting weights and added up, then multiplied by its own sensitivity. This backwards flow of blame is what gives <b>backpropagation</b> its name.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">8.1</span>Recompute @blame_h2 yourself.</li>
+    <li><span class="n">8.2</span>Suppose @w5 were 0 and @w7 were 0. What would @blame_h1 be, and why does that make sense?</li>
+    <li><span class="n">8.3</span>In a network with a third output @o3 (reached from @h1 by a weight @w9), what extra term would @blame_h1 need?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 9 UPDATE -->
+<section class="chapter" id="m9">
+  <div class="label">Module 9</div>
+  <h2>Updating the weights</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>The single rule that updates every weight.</li><li>All eight updates for the first epoch, checked against the program.</li></ul></div>
+
+  <p>Every weight now gets the same treatment. Its slope is the blame of the neuron it <b>feeds into</b>, times the value that travels <b>along</b> it. We step the weight against its slope, by an amount set by the <b>learning rate</b>:</p>
+  <div class="eq">new weight = weight − @rate × (blame of the neuron it feeds) × (value coming in along it)</div>
+  <p>The minus sign is what makes the error go down: a positive slope makes the weight smaller, and a negative slope makes it bigger. We use @rate = 0.5 here, as in the classic worked example, because its small steps are easy to check. (The program's default is 40.5; Module 10 explains why.)</p>
+
+  <h3>The output weights</h3>
+  <table class="calc">
+    <tr><th>Weight</th><th>Calculation</th><th class="num">New value</th></tr>
+    <tr><td>@w5 (@h1 → @o1)</td><td>0.40 − 0.5 × 0.1384986 × 0.5932700 = 0.40 − 0.0410835</td><td class="res">0.3589165</td></tr>
+    <tr><td>@w6 (@h2 → @o1)</td><td>0.45 − 0.5 × 0.1384986 × 0.5968844 = 0.45 − 0.0413338</td><td class="res">0.4086662</td></tr>
+    <tr><td>@w7 (@h1 → @o2)</td><td>0.50 − 0.5 × (−0.0380982) × 0.5932700 = 0.50 + 0.0113013</td><td class="res">0.5113013</td></tr>
+    <tr><td>@w8 (@h2 → @o2)</td><td>0.55 − 0.5 × (−0.0380982) × 0.5968844 = 0.55 + 0.0113701</td><td class="res">0.5613701</td></tr>
+  </table>
+
+  <h3>The hidden weights</h3>
+  <p>For these, the value coming in along the weight is an input, @x1 = 0.05 or @x2 = 0.10.</p>
+  <table class="calc">
+    <tr><th>Weight</th><th>Calculation</th><th class="num">New value</th></tr>
+    <tr><td>@w1 (@x1 → @h1)</td><td>0.15 − 0.5 × 0.0087714 × 0.05 = 0.15 − 0.0002193</td><td class="res">0.1497807</td></tr>
+    <tr><td>@w2 (@x2 → @h1)</td><td>0.20 − 0.5 × 0.0087714 × 0.10 = 0.20 − 0.0004386</td><td class="res">0.1995614</td></tr>
+    <tr><td>@w3 (@x1 → @h2)</td><td>0.25 − 0.5 × 0.0099543 × 0.05 = 0.25 − 0.0002489</td><td class="res">0.2497511</td></tr>
+    <tr><td>@w4 (@x2 → @h2)</td><td>0.30 − 0.5 × 0.0099543 × 0.10 = 0.30 − 0.0004977</td><td class="res">0.2995023</td></tr>
+  </table>
+  <p>@w5 and @w6 went down, making @o1 smaller; @w7 and @w8 went up, making @o2 bigger. That is exactly what both outputs needed. The hidden weights barely moved, because their blames and the inputs are small.</p>
+
+  <div class="try"><div class="box-title">Check with the program</div>
+  <p>Run the program, press Enter for the inputs and targets, answer <code>y</code> to change the settings, and enter learning rate <code>0.5</code>, acceptable deviation <code>0.01</code>, epoch limit <code>1</code> and log detail <code>2</code>. The Epoch 1 block shows your new weights, and the new outputs and error:</p>
+<pre class="term"><span class="dim">  ──── </span>Epoch 1   <span class="dim">total error</span> 2.9103e-01   <span class="dim">max |o-t|</span> 0.732088
+<span class="dim">    outputs   o = </span>[0.742088, 0.775285]
+<span class="dim">    hidden    h = </span>[0.593257, 0.596869]
+<span class="dim">    weights   w = </span>[0.149781, 0.199561, 0.249751, 0.299502]<span class="dim">  input → hidden</span>
+<span class="dim">                  </span>[0.358916, 0.408666, 0.511301, 0.561370]<span class="dim">  hidden → output</span></pre>
+  <p>The error fell from 0.2983711 to 0.29103. That's one epoch of learning, done by hand.</p></div>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>One epoch = forward pass, then blames (outputs first, then hidden), then update every weight with: <b>new weight = weight − rate × blame × incoming value</b>.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">9.1</span>Recompute the new @w8 and @w3 yourself.</li>
+    <li><span class="n">9.2</span>Do the forward pass again with all eight new weights. Do you get @o1 = 0.742088?</li>
+    <li><span class="n">9.3</span>Why do @w1 to @w4 change so much less than @w5 to @w8? Give two reasons.</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 10 TRAINING LOOP -->
+<section class="chapter" id="m10">
+  <div class="label">Module 10</div>
+  <h2>The training loop</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>How epochs repeat until the outputs are close enough.</li><li>How the learning rate changes the speed of learning, and when it goes wrong.</li></ul></div>
+
+  <h3>Repeat until close enough</h3>
+  <p>Training repeats the epoch from Module 9 over and over:</p>
+  <ol>
+    <li>Run the forward pass and check the outputs.</li>
+    <li>If every output is within the acceptable deviation of its target, <b>stop: success</b>.</li>
+    <li>If the epoch limit has been reached, <b>stop: give up</b>.</li>
+    <li>Otherwise compute the blames, update the weights, and go back to step 1.</li>
+  </ol>
+  <p>"Within the acceptable deviation" means the distance between output and target, ignoring the minus sign, is less than 0.01. For example, @o1 = 0.019375 is 0.009375 from its target 0.01, so it passes.</p>
+
+  <figure>
+    <img src="../../assets/training-error.svg" alt="Training curves" style="width:92%">
+    <div class="caption"><b>Figure 10.1</b> The largest distance from a target, epoch by epoch, for two learning rates. Both axes use a ratio scale, where each gridline is ten times the previous one. With a rate of 40.5, the network is close enough after 66 epochs; with a rate of 0.5, it takes 5,500.</div>
+  </figure>
+
+  <div class="keep">
+  <h3>The learning rate</h3>
+  <p>The learning rate scales every step. In Module 9, a rate of 0.5 moved @w5 by only 0.04, and progress was slow. For this problem, a much bigger rate works far better:</p>
+  <table>
+    <tr><th>Learning rate</th><th class="num">0.5</th><th class="num">1</th><th class="num">5</th><th class="num">10</th><th class="num">20</th><th class="num">40.5</th><th class="num">80</th></tr>
+    <tr><td>Epochs to reach the targets</td><td class="num">5,500</td><td class="num">2,749</td><td class="num">548</td><td class="num">273</td><td class="num">136</td><td class="num">66</td><td class="num">26</td></tr>
+  </table>
+  </div>
+  <p>Up to a rate of about 20, the pattern is simple: double the rate and you halve the number of epochs (rate × epochs ≈ 2,750). Beyond that, the steps are so big that the simple pattern breaks down.</p>
+
+  <h3>When the rate is too big</h3>
+  <p>Big steps can overshoot. Here are the same inputs with targets 0.3 and 0.6:</p>
+  <table>
+    <tr><th>Learning rate</th><th class="num">40.5</th><th class="num">100</th><th class="num">400</th><th class="num">1000</th></tr>
+    <tr><td>Result</td><td class="num">2 epochs</td><td class="num">168 epochs</td><td class="num">102 epochs</td><td class="num">fails after 10,000</td></tr>
+  </table>
+  <p>At 100, each step jumps past the best weights and back again, zig-zagging for 168 epochs. At 1000, the very first step pushes the output totals so far below zero that both output sigmoids are flat: its slope, @y × (1 − @y), is practically 0, so every blame is practically 0 and the weights stop changing. The outputs get stuck at 0. This is called <b>saturation</b>.</p>
+
+  <div class="key"><div class="box-title">Key idea</div>
+    <p>The learning rate is a trade-off. Too small and learning is slow; too big and it overshoots or gets stuck. There is no universal best value: you find a good one by experiment.</p></div>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">10.1</span>Run the program with learning rate 5. Do you get 548 epochs? Predict, then check, how many epochs a rate of 2 takes.</li>
+    <li><span class="n">10.2</span>Set the targets to 1.2 and 0.5 with an epoch limit of 1000. What happens to @o1, and why?</li>
+    <li><span class="n">10.3</span>Look at the Progress column during a run with rate 0.5. Why does it move quickly at first and slowly near the end?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 11 CODE -->
+<section class="chapter" id="m11">
+  <div class="label">Module 11</div>
+  <h2>From algebra to Java</h2>
+  <div class="goals"><div class="label">In this module</div>
+    <ul><li>Where each formula from this course lives in the program's code.</li></ul></div>
+
+  <p>The program is small enough to read in an afternoon, and every formula you have learned appears in it almost word for word. The maths lives in the <code>model</code> folder; the training loop in <code>training</code>; and the screen output in <code>app</code>. Two pieces of Java notation will help: <code>a += b</code> means "new a = a + b", and <code>a -= b</code> means "new a = a − b".</p>
+
+  <h4>The sigmoid and its slope (Module 3 and 6) · <code>model/Sigmoid.java</code></h4>
+<pre class="code"><span class="k">public static double</span> apply(<span class="k">double</span> x) {
+    <span class="k">return</span> 1.0 / (1.0 + Math.exp(-x));        <span class="c">// sigmoid(z) = 1 / (1 + e^(-z))</span>
+}
+<span class="k">public static double</span> derivativeFromOutput(<span class="k">double</span> output) {
+    <span class="k">return</span> output * (1.0 - output);          <span class="c">// slope = y × (1 − y)</span>
+}</pre>
+
+  <h4>One neuron's forward step (Module 4) · <code>model/Neuron.java</code></h4>
+<pre class="code"><span class="k">double</span> weightedSum = bias;                    <span class="c">// start the total with the bias</span>
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; weights.length; i++) {
+    weightedSum += weights[i] * inputs[i];     <span class="c">// add each weight × input</span>
+}
+output = Sigmoid.apply(weightedSum);           <span class="c">// output = sigmoid(total)</span></pre>
+
+  <h4>The total error (Module 5) · <code>training/Trainer.java</code></h4>
+<pre class="code"><span class="k">double</span> difference = targets[i] - outputs[i];
+total += 0.5 * difference * difference;        <span class="c">// E = sum of 0.5 × (t − o)²</span></pre>
+
+  <h4>Blame for the outputs (Module 7) · <code>model/NeuralNetwork.java</code></h4>
+<pre class="code"><span class="k">double</span> error = neuron.getOutput() - targets[o];                        <span class="c">// o − t</span>
+neuron.setDelta(error * Sigmoid.derivativeFromOutput(neuron.getOutput())); <span class="c">// × o × (1 − o)</span></pre>
+
+  <h4>Blame for the hidden neurons (Module 8) · <code>model/NeuralNetwork.java</code></h4>
+<pre class="code"><span class="k">double</span> errorFromOutputs = 0.0;
+<span class="k">for</span> (Neuron outputNeuron : outputLayer.getNeurons()) {
+    errorFromOutputs += outputNeuron.getDelta() * outputNeuron.getWeight(h); <span class="c">// blame × weight</span>
+}
+hiddenNeuron.setDelta(errorFromOutputs
+        * Sigmoid.derivativeFromOutput(hiddenNeuron.getOutput()));         <span class="c">// × h × (1 − h)</span></pre>
+
+  <h4>The weight update (Module 9) · <code>model/Neuron.java</code></h4>
+<pre class="code">weights[i] -= learningRate * delta * inputs[i];   <span class="c">// new w = w − rate × blame × incoming value</span></pre>
+
+  <h4>One epoch, in order (Module 9) · <code>model/NeuralNetwork.java</code></h4>
+<pre class="code">feedForward(inputs);                                    <span class="c">// forward pass</span>
+calculateOutputDeltas(targets);                         <span class="c">// blame for the outputs</span>
+calculateHiddenDeltas();                                <span class="c">// blame for the hidden neurons (old weights!)</span>
+outputLayer.updateWeights(hiddenLayer.getOutputs(), learningRate);  <span class="c">// w5 … w8</span>
+hiddenLayer.updateWeights(inputs, learningRate);        <span class="c">// w1 … w4</span></pre>
+
+  <h4>The stopping rule (Module 10) · <code>training/Trainer.java</code></h4>
+<pre class="code"><span class="k">if</span> (Math.abs(outputs[i] - targets[i]) &gt;= settings.getAcceptableDeviation()) {
+    <span class="k">return false</span>;                               <span class="c">// some output is still too far away</span>
+}</pre>
+  <p class="small muted"><code>Math.abs</code> is the distance ignoring the minus sign: <code>Math.abs(-0.3)</code> is 0.3.</p>
+
+  <div class="try"><div class="box-title">Try it</div><ol>
+    <li><span class="n">11.1</span>In the hidden-blame code, which line adds up the blame passed back from every output neuron?</li>
+    <li><span class="n">11.2</span>What would go wrong if <code>calculateHiddenDeltas()</code> were called <i>after</i> <code>outputLayer.updateWeights(…)</code>?</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 12 PROJECTS -->
+<section class="chapter" id="m12">
+  <div class="label">Module 12</div>
+  <h2>Projects</h2>
+  <p>You now understand every number the program prints. These open-ended projects use that knowledge. None needs more than a few lines of code, and most need none at all.</p>
+
+  <h3>Project 1 · A spreadsheet network</h3>
+  <p>Build the whole network in a spreadsheet: one row per epoch, with columns for the eight weights, @h1, @h2, @o1, @o2, @E, the four blames and the eight new weights. Copy the row down 100 times and compare it with the program's full log at learning rate 0.5. Then add a cell for the learning rate and watch the error column change as you edit it.</p>
+
+  <h3>Project 2 · Map the learning rate</h3>
+  <p>For targets 0.3 and 0.6, try learning rates from 1 to 1000 and record the number of epochs. Plot epochs against rate. Where is the sweet spot? Where does it start to zig-zag, and where does it get stuck?</p>
+
+  <h3>Project 3 · A bigger network</h3>
+  <p>Add a third hidden neuron. In <code>NeuralNetworkApp.java</code>, add a row to <code>HIDDEN_LAYER_WEIGHTS</code> and a third number to each row of <code>OUTPUT_LAYER_WEIGHTS</code>. Write down the new formulas for @total_o1 and @blame_h3 in plain algebra. Does the bigger network learn in fewer epochs?</p>
+
+  <h3>Project 4 · Different starting weights</h3>
+  <p>Change all the starting weights to 0.5. Then try making @w5 and @w6 negative. Does training still succeed? Does it take longer? Use the blame formulas to explain what you see in the first epoch.</p>
+
+  <h3>Project 5 · Learnable biases</h3>
+  <p>In this program, the biases never change. A bias is like a weight whose incoming value is always 1, so by the rule from Module 9: new bias = bias − @rate × blame × 1. Each neuron has its own blame, so each neuron would need its own bias. Change the program to learn biases too, and compare the epoch counts.</p>
+</section>
+
+<!-- ============================================================ ANSWERS -->
+<section class="chapter answers" id="answers">
+  <div class="label">Answers</div>
+  <h2>Answers to the exercises</h2>
+  <div class="two small">
+  <h4>Module 1</h4>
+  <p><b>1.1</b> @w2. @w7 feeds @o2, and its input comes from @h1.<br>
+  <b>1.2</b> 3 × 2 = 6 weights into the hidden layer, plus 2 × 2 = 4 into the outputs: 10 weights.<br>
+  <b>1.3</b> The inputs are not computed by the network; they are the numbers you supply. There is nothing for them to add up.</p>
+
+  <h4>Module 2</h4>
+  <p><b>2.1</b> 66 epochs; @o1 = 0.019375.<br>
+  <b>2.2</b> 4 epochs (final outputs 0.194732 and 0.799876).<br>
+  <b>2.3</b> 9.3820 × 10<sup>−5</sup> = 0.000093820.</p>
+
+  <h4>Module 3</h4>
+  <p><b>3.1</b> <i>e</i><sup>−0.3925</sup> = 0.6753663; 1 + 0.6753663 = 1.6753663; 1 ÷ 1.6753663 = 0.5968844.<br>
+  <b>3.2</b> @sigmoid(−0.3775) = 0.4067300, which is exactly 1 − 0.5932700. In general, @sigmoid(−@z) = 1 − @sigmoid(@z): the curve is symmetrical around the point (0, 0.5).<br>
+  <b>3.3</b> @sigmoid(50) is bigger (both are extremely close to 1). Neither equals 1, because <i>e</i><sup>−<i>z</i></sup> is never exactly 0.</p>
+
+  <h4>Module 4</h4>
+  <p><b>4.1</b> @total_o2 = 0.2966350 + 0.3282864 + 0.60 = 1.2249214; <i>e</i><sup>−1.2249214</sup> = 0.2937808; 1 ÷ 1.2937808 = 0.7729285.<br>
+  <b>4.2</b> @total_h1 = 0.15 × 1 + 0.20 × 0.10 + 0.35 = 0.52; @h1 = @sigmoid(0.52) = 0.6271478.<br>
+  <b>4.3</b> @total_o2 = @w7 × @h1 + @w8 × @h2 + @b2.</p>
+
+  <h4>Module 5</h4>
+  <p><b>5.1</b> 0.2170715<sup>2</sup> = 0.0471201; half of that is 0.0235600.<br>
+  <b>5.2</b> 0.5 × (0.01 − 0.742088)<sup>2</sup> + 0.5 × (0.99 − 0.775285)<sup>2</sup> = 0.267976 + 0.023051 = 0.291028. Yes, it went down from 0.298371. The program shows the same value, rounded: 2.9103e-01.<br>
+  <b>5.3</b> Moving @o1: its error falls from 0.5 × 0.74<sup>2</sup> = 0.2738 to 0.5 × 0.64<sup>2</sup> = 0.2048, a drop of 0.0690. Moving @o2: from 0.5 × 0.22<sup>2</sup> = 0.0242 to 0.5 × 0.12<sup>2</sup> = 0.0072, a drop of 0.0170. Fixing the worse output helps more.</p>
+
+  <h4>Module 6</h4>
+  <p><b>6.1</b> 0.7729285 × (1 − 0.7729285) = 0.7729285 × 0.2270715 = 0.1755101.<br>
+  <b>6.2</b> @h2 × @o1 × (1 − @o1) × (@o1 − @t1) = 0.5968844 × 0.1868156 × 0.7413651 = 0.0826676.<br>
+  <b>6.3</b> 0.9999 × 0.0001 = 0.0000999 (about 0.0001). The neuron is saturated: changing its total barely changes its output, so its weights hardly learn. See Module 10.</p>
+
+  <h4>Module 7</h4>
+  <p><b>7.1</b> (0.7729285 − 0.99) × 0.7729285 × 0.2270715 = −0.2170715 × 0.1755101 = −0.0380982.<br>
+  <b>7.2</b> Slope for @w7 = −0.0380982 × 0.5932700 = −0.0226025; slope for @w8 = −0.0380982 × 0.5968844 = −0.0227402. Both are negative, so both weights go up.<br>
+  <b>7.3</b> 0, because (@o − @t) = 0. A perfect output is not blamed.</p>
+
+  <h4>Module 8</h4>
+  <p><b>8.1</b> (0.1384986 × 0.45 − 0.0380982 × 0.55) × 0.2406134 = 0.0413703 × 0.2406134 = 0.0099543.<br>
+  <b>8.2</b> 0. If @h1 is not connected to any output, it cannot affect the error, so it gets no blame.<br>
+  <b>8.3</b> + @blame_o3 × @w9, inside the brackets.</p>
+
+  <h4>Module 9</h4>
+  <p><b>9.1</b> @w8: 0.55 − 0.5 × (−0.0380982) × 0.5968844 = 0.5613701. @w3: 0.25 − 0.5 × 0.0099543 × 0.05 = 0.2497511.<br>
+  <b>9.2</b> Yes: @h1 = 0.593257, @h2 = 0.596869, @o1 = 0.742088 and @o2 = 0.775285, as in the program.<br>
+  <b>9.3</b> The hidden blames (about 0.009) are much smaller than the output blames (about 0.14), because they are multiplied by the weights and by another sigmoid slope of about 0.24. And the incoming values (0.05 and 0.10) are much smaller than @h1 and @h2 (about 0.59).</p>
+
+  <h4>Module 10</h4>
+  <p><b>10.1</b> Yes, 548. Using rate × epochs ≈ 2,750, a rate of 2 should take about 1,375 epochs; the program takes 1,373.<br>
+  <b>10.2</b> @o1 creeps towards 1 (0.999847 after 1,000 epochs) but can never reach 1.2, so training stops at the epoch limit and reports failure.<br>
+  <b>10.3</b> The bar uses a ratio scale. Early on, each epoch shrinks the distance by a large factor; near the end, the outputs approach their targets more slowly, because the sigmoid's slope gets smaller as outputs near 0 or 1, and the error's slope (@o − @t) shrinks too.</p>
+
+  <h4>Module 11</h4>
+  <p><b>11.1</b> <code>errorFromOutputs += outputNeuron.getDelta() * outputNeuron.getWeight(h);</code><br>
+  <b>11.2</b> The hidden blames would use the <i>new</i> output weights instead of the ones that produced the error, so the hidden layer would be blamed for something it didn't do, and its weights would move the wrong amount.</p>
+  </div>
+</section>
+
+<!-- ============================================================ APPENDIX A -->
+<section class="chapter" id="appA">
+  <div class="label">Appendix A</div>
+  <h2>Symbol translator</h2>
+  <p>Most books and articles about neural networks use compact mathematical symbols. This table translates each one into the words and algebra used in this course, and into the name used in the program's code.</p>
+  <table class="small">
+    <tr><th style="width:21%">Textbook symbol</th><th style="width:22%">Say it as</th><th style="width:31%">In this course</th><th>In the Java code</th></tr>
+    <tr><td><i>σ</i>(<i>z</i>)</td><td>"sigma of z"</td><td>@sigmoid(@z) = 1 / (1 + <i>e</i><sup>−<i>z</i></sup>)</td><td><code>Sigmoid.apply(z)</code></td></tr>
+    <tr><td><i>σ</i>′(<i>z</i>), <i>f</i>′(<i>z</i>)</td><td>"the derivative of sigma"</td><td>slope of the sigmoid = @y × (1 − @y)</td><td><code>derivativeFromOutput</code></td></tr>
+    <tr><td><i>z</i>, net</td><td>"net input"</td><td>the total, e.g. @total_h1</td><td><code>weightedSum</code></td></tr>
+    <tr><td><i>y</i>, <i>a</i>, out</td><td>"activation"</td><td>the output, e.g. @h1, @o1</td><td><code>getOutput()</code></td></tr>
+    <tr><td>Σ<sub><i>i</i></sub> <i>w<sub>i</sub> x<sub>i</sub></i></td><td>"sum over i of w i x i"</td><td>written out: @w1 × @x1 + @w2 × @x2</td><td>a <code>for</code> loop with <code>+=</code></td></tr>
+    <tr><td><i>w<sub>ji</sub></i>, <i>w<sub>kj</sub></i></td><td>"the weight from i to j"</td><td>@w1 … @w8, numbered as in Figure 1.1</td><td><code>weights[i]</code></td></tr>
+    <tr><td><i>E</i>, <i>L</i>, <i>J</i>, <i>C</i></td><td>"error", "loss", "cost"</td><td>total error @E</td><td><code>totalError</code></td></tr>
+    <tr><td>½ (<i>t</i> − <i>o</i>)²</td><td>"half t minus o squared"</td><td>0.5 × (@t − @o) × (@t − @o)</td><td><code>0.5 * difference * difference</code></td></tr>
+    <tr><td><i>δ</i>, <i>δ<sub>j</sub></i></td><td>"delta"</td><td>@blame_h1 (the blame of a neuron)</td><td><code>delta</code>, <code>getDelta()</code></td></tr>
+    <tr><td>∂<i>E</i> / ∂<i>w</i></td><td>"partial E by partial w"</td><td>slope for @w = blame × incoming value</td><td><code>delta * inputs[i]</code></td></tr>
+    <tr><td>∇<i>E</i></td><td>"the gradient of E"</td><td>the list of slopes for every weight</td><td>(not stored as one list)</td></tr>
+    <tr><td><i>η</i>, <i>α</i></td><td>"eta", "alpha"</td><td>@rate, the learning rate</td><td><code>learningRate</code></td></tr>
+    <tr><td><i>w</i> ← <i>w</i> − <i>η</i> ∂<i>E</i>/∂<i>w</i></td><td>"w becomes w minus…"</td><td>new @w = @w − @rate × blame × incoming value</td><td><code>weights[i] -= learningRate * delta * inputs[i]</code></td></tr>
+    <tr><td>|<i>o</i> − <i>t</i>|</td><td>"the absolute value of o minus t"</td><td>the distance between @o and @t</td><td><code>Math.abs(o - t)</code></td></tr>
+    <tr><td><i>ε</i></td><td>"epsilon"</td><td>acceptable deviation (0.01)</td><td><code>acceptableDeviation</code></td></tr>
+    <tr><td>exp(−<i>z</i>), <i>e</i><sup>−<i>z</i></sup></td><td>"e to the minus z"</td><td>1 ÷ <i>e</i><sup><i>z</i></sup></td><td><code>Math.exp(-z)</code></td></tr>
+    <tr><td><i>b</i>, <i>θ</i></td><td>"bias", "threshold"</td><td>@b1, @b2</td><td><code>bias</code></td></tr>
+  </table>
+  <div class="key"><div class="box-title">The chain rule in symbols</div>
+    <p>Textbooks write the slope for @w5 as ∂<i>E</i>/∂<i>w</i><sub>5</sub> = ∂<i>E</i>/∂<i>o</i><sub>1</sub> × ∂<i>o</i><sub>1</sub>/∂net<sub><i>o</i>1</sub> × ∂net<sub><i>o</i>1</sub>/∂<i>w</i><sub>5</sub>. In this course, that is the three-step chain from Module 6: (@o1 − @t1) × @o1 × (1 − @o1) × @h1.</p></div>
+</section>
+
+<!-- ============================================================ APPENDIX B -->
+<section class="chapter" id="appB">
+  <div class="label">Appendix B</div>
+  <h2>Glossary</h2>
+  <table class="small">
+    <tr><td style="width:26%"><b>Acceptable deviation</b></td><td>How close every output must be to its target for training to count as a success. Default 0.01.</td></tr>
+    <tr><td><b>Activation function</b></td><td>The squashing step a neuron applies to its total. Here, always the sigmoid.</td></tr>
+    <tr><td><b>Backpropagation</b></td><td>The method for finding every weight's slope by passing blame backwards from the outputs to the hidden layer.</td></tr>
+    <tr><td><b>Bias</b></td><td>A number added to a neuron's total regardless of its inputs. Fixed in this program: 0.35 for the hidden layer, 0.60 for the outputs.</td></tr>
+    <tr><td><b>Blame</b></td><td>How much the error would change if a neuron's total rose by a tiny amount. Called <i>delta</i> in textbooks and in the code.</td></tr>
+    <tr><td><b>Chain rule</b></td><td>When a change passes through several steps, multiply the scales of the steps.</td></tr>
+    <tr><td><b>Epoch</b></td><td>One round of learning: a forward pass, the blames, and an update of every weight.</td></tr>
+    <tr><td><b>Epoch limit</b></td><td>The number of epochs after which training gives up. Default 10,000.</td></tr>
+    <tr><td><b>Error (total error)</b></td><td>One number for how wrong the outputs are: the sum of 0.5 × (target − output)<sup>2</sup>. Also called loss or cost.</td></tr>
+    <tr><td><b>Forward pass</b></td><td>Running the network from inputs to outputs.</td></tr>
+    <tr><td><b>Gradient descent</b></td><td>Improving weights by repeatedly stepping each one against its slope: "walking downhill" on the error.</td></tr>
+    <tr><td><b>Hidden layer</b></td><td>The neurons between the inputs and the outputs. Their values are not given and not targeted; the network works them out.</td></tr>
+    <tr><td><b>Learning rate</b></td><td>The number that scales every weight step. Default 40.5.</td></tr>
+    <tr><td><b>Neuron</b></td><td>A unit that adds up its weighted inputs and bias, then applies the sigmoid.</td></tr>
+    <tr><td><b>Saturation</b></td><td>When a neuron's total is so large (positive or negative) that its sigmoid is flat, so its slope and blame are nearly 0 and it stops learning.</td></tr>
+    <tr><td><b>Sigmoid</b></td><td>1 / (1 + <i>e</i><sup>−<i>z</i></sup>). Turns any number into one between 0 and 1.</td></tr>
+    <tr><td><b>Slope</b></td><td>How much one value changes per unit change in another, for a very small change. Called a <i>derivative</i> or <i>gradient</i> in textbooks.</td></tr>
+    <tr><td><b>Target</b></td><td>The value you want an output to produce.</td></tr>
+    <tr><td><b>Total</b></td><td>A neuron's weighted inputs added up, plus its bias. Called the <i>net input</i> in textbooks.</td></tr>
+    <tr><td><b>Weight</b></td><td>The number on a connection that says how strongly one neuron's value affects the next. The network learns by changing its weights.</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ APPENDIX C -->
+<section class="chapter" id="appC">
+  <div class="label">Appendix C</div>
+  <h2>Formula sheet</h2>
+  <p>Everything you need for one epoch of a 2–2–2 network, in order.</p>
+
+  <h4>1 · Forward pass</h4>
+  <div class="eq" style="text-align:left">
+    @total_h1 = @w1 × @x1 + @w2 × @x2 + @b1 &nbsp;&nbsp;&nbsp;&nbsp; @h1 = @sigmoid(@total_h1)<br>
+    @total_h2 = @w3 × @x1 + @w4 × @x2 + @b1 &nbsp;&nbsp;&nbsp;&nbsp; @h2 = @sigmoid(@total_h2)<br>
+    @total_o1 = @w5 × @h1 + @w6 × @h2 + @b2 &nbsp;&nbsp;&nbsp;&nbsp; @o1 = @sigmoid(@total_o1)<br>
+    @total_o2 = @w7 × @h1 + @w8 × @h2 + @b2 &nbsp;&nbsp;&nbsp;&nbsp; @o2 = @sigmoid(@total_o2)<br>
+    <span class="note">where sigmoid(z) = 1 / (1 + e<sup>−z</sup>)</span></div>
+
+  <h4>2 · Error</h4>
+  <div class="eq" style="text-align:left">@E = 0.5 × (@t1 − @o1)<sup>2</sup> + 0.5 × (@t2 − @o2)<sup>2</sup></div>
+
+  <h4>3 · Blame for the outputs</h4>
+  <div class="eq" style="text-align:left">
+    @blame_o1 = (@o1 − @t1) × @o1 × (1 − @o1)<br>
+    @blame_o2 = (@o2 − @t2) × @o2 × (1 − @o2)</div>
+
+  <h4>4 · Blame for the hidden neurons <span class="muted">(using the old weights)</span></h4>
+  <div class="eq" style="text-align:left">
+    @blame_h1 = (@blame_o1 × @w5 + @blame_o2 × @w7) × @h1 × (1 − @h1)<br>
+    @blame_h2 = (@blame_o1 × @w6 + @blame_o2 × @w8) × @h2 × (1 − @h2)</div>
+
+  <h4>5 · Update every weight</h4>
+  <div class="eq" style="text-align:left">
+    new @w1 = @w1 − @rate × @blame_h1 × @x1 &nbsp;&nbsp;&nbsp; new @w5 = @w5 − @rate × @blame_o1 × @h1<br>
+    new @w2 = @w2 − @rate × @blame_h1 × @x2 &nbsp;&nbsp;&nbsp; new @w6 = @w6 − @rate × @blame_o1 × @h2<br>
+    new @w3 = @w3 − @rate × @blame_h2 × @x1 &nbsp;&nbsp;&nbsp; new @w7 = @w7 − @rate × @blame_o2 × @h1<br>
+    new @w4 = @w4 − @rate × @blame_h2 × @x2 &nbsp;&nbsp;&nbsp; new @w8 = @w8 − @rate × @blame_o2 × @h2</div>
+
+  <h4>6 · Stop?</h4>
+  <p>Repeat from step 1 until every output is within the acceptable deviation of its target, or the epoch limit is reached.</p>
+
+  <p class="center muted small" style="margin-top:12mm">Thank you for taking this course! The program and this course are free at github.com/brianlukonsolo/SingleLayerNeuralNetwork.</p>
+</section>
+
+</body>
+</html>
