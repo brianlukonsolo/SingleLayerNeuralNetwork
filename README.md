@@ -22,6 +22,7 @@
   <a href="#-example-run">Example</a> •
   <a href="#-how-it-learns">How it learns</a> •
   <a href="#-the-book">Book</a> •
+  <a href="https://brianlukonsolo.github.io/SingleLayerNeuralNetwork/playground.html">Live demo</a> •
   <a href="#-project-structure">Structure</a> •
   <a href="#-customising">Customising</a>
 </p>
@@ -35,6 +36,8 @@ A personal Java project for experimenting with artificial neural networks. The n
 You give it two input numbers and the two output numbers you'd like it to produce. It then adjusts its weights, epoch after epoch, until its outputs land close enough to your targets, and it reports every step so you can see the learning happen.
 
 📘 Want to understand every number it prints? Read the e-book **[Neural Networks from Scratch](#-the-book)**, a hands-on course in plain algebra: no Greek letters, just school algebra and a calculator.
+
+🌐 Or try it first, with nothing to install: **[read the book online](https://brianlukonsolo.github.io/SingleLayerNeuralNetwork/)** or **[train the network in your browser](https://brianlukonsolo.github.io/SingleLayerNeuralNetwork/playground.html)**.
 
 ## ✨ Features
 
@@ -302,12 +305,12 @@ New to neural networks, or put off by the symbols? **[Neural Networks from Scrat
 - 🧭 **Twelve short chapters in four parts**, from "what is a neuron?" through the forward pass, the error, slopes, blame and weight updates, to the training loop and the matching Java code.
 - 🎯 **Exercises with worked answers**, five projects to try, a glossary, a one-page formula sheet and an index.
 - 📖 **Laid out like a printed book**: a 7 × 10 inch page, running heads, and clickable contents, cross-references, index and bookmarks.
-- 🌐 **A web edition with a live network.** The same book as web pages, for phones and desktops, with a dark mode. Its **live network** page runs this program in the browser: change the inputs, targets or learning rate, then play the training back one epoch at a time, with every calculation worked out as in the book.
+- 🌐 **[A web edition](https://brianlukonsolo.github.io/SingleLayerNeuralNetwork/) with a [live network](https://brianlukonsolo.github.io/SingleLayerNeuralNetwork/playground.html).** The same book as web pages, for phones and desktops, with a dark mode. Its **live network** page runs this program in the browser: change the inputs, targets or learning rate, then play the training back one epoch at a time, with every calculation worked out as in the book.
 
 > [!TIP]
 > 🛠️ The book is built from [`docs/course/course.src.html`](docs/course/course.src.html). To rebuild the PDF after editing it, run `python docs/course/build.py` (needs Microsoft Edge, plus `pip install pymupdf pyphen`); it also redraws the cover and the preview above. `python docs/course/make_figures.py` redraws the figures.
 >
-> 🌐 `python docs/course/build_web.py` rebuilds the web edition from the same source (plain Python, nothing to install). To read it on your own machine, run `python -m http.server --directory docs` and open <http://localhost:8000>. GitHub Pages can serve it straight from the `docs` folder.
+> 🌐 `python docs/course/build_web.py` rebuilds the web edition from the same source (plain Python, nothing to install). To read it on your own machine, run `python -m http.server --directory docs` and open <http://localhost:8000>. GitHub Pages serves it from the `docs` folder on `master`, so pushing a rebuilt site updates it online.
 
 ## 📁 Project structure
 
