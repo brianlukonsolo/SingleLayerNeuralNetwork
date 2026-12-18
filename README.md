@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+<p align="center">🌐 <strong><a href="https://brianlukonsolo.github.io/SingleLayerNeuralNetwork/">Open the live project page →</a></strong></p>
+
 <p align="center">
   <b>A tiny, readable neural network written from scratch in pure Java. No libraries, no magic.</b><br>
   Pick the inputs, pick the outputs you want, and watch it learn one epoch at a time. 🧠⚡
@@ -385,3 +387,9 @@ The starting weights, biases and example values follow Matt Mazur's excellent [A
 **Brian Lukonsolo** · [@brianlukonsolo](https://github.com/brianlukonsolo)
 
 Thank you for trying my program! 😊
+
+## GitHub Pages
+
+The public project page uses the same repository-name URL convention as Brian’s other projects: [https://brianlukonsolo.github.io/SingleLayerNeuralNetwork/](https://brianlukonsolo.github.io/SingleLayerNeuralNetwork/). Pages publishes from `main` → `/docs`, so commits pushed to `main` update the site automatically.
+
+The existing book, playground, styling, and assets are preserved. Only repository discovery and publishing documentation were added.
