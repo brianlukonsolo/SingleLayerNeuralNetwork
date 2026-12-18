@@ -31,6 +31,35 @@
 
 ---
 
+<!-- project-demo:start -->
+## 🎬 30-second recorded demo
+
+
+<!-- source-stats:start -->
+📏 **2,876 source lines of code** · **Languages:** Java, Python, JavaScript, CSS, HTML.
+
+<details>
+<summary>Exact source lines by language</summary>
+
+| Language | Source lines |
+| --- | ---: |
+| Java | 1,108 |
+| Python | 668 |
+| JavaScript | 655 |
+| CSS | 372 |
+| HTML | 73 |
+| **Total** | **2,876** |
+
+</details>
+
+<sub>First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data Counted 18 Dec 2026.</sub>
+<!-- source-stats:end -->
+
+<p align="center"><img src="docs/site/demo.gif" width="840" alt="Neural Networks from Scratch — 30-second recorded demonstration"></p>
+
+30-second browser playback of real 2-2-2 network calculations using the book’s worked-example and slower-rate presets. The browser computes each training run; the controls replay its epochs.
+<!-- project-demo:end -->
+
 ## 🧠 What is this?
 
 A personal Java project for experimenting with artificial neural networks. The network has an **input layer**, one **hidden layer** and an **output layer**, and it learns using **backpropagation** and **gradient descent**.

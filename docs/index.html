@@ -14,7 +14,7 @@
 <script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
 <script src="web/site.js" defer></script>
 <script src="web/network.js" defer></script>
-</head>
+<link rel="stylesheet" href="site/demo.css"><script src="site/demo-player.js" defer></script></head>
 <body class="home">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
@@ -33,10 +33,10 @@
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-text">
     <p class="kicker">A hands-on course in plain algebra</p>
-    <h1>Neural Networks<br>from Scratch</h1>
+    <h1>Neural Networks<br>from Scratch</h1><!-- source-stats:start --><dl class="source-stats" aria-label="Project source statistics"><div><dt>Source lines of code</dt><dd>2,876</dd></div><div><dt>Languages</dt><dd>Java · Python · JavaScript · CSS · HTML <span class="source-stats-method" tabindex="0" role="note" title="First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data Counted 18 Dec 2026." aria-label="Source counting method: First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data Counted 18 Dec 2026.">ⓘ</span></dd></div></dl><details class="source-stats-breakdown"><summary>Exact lines by language</summary><table><thead><tr><th scope="col">Language</th><th scope="col">Source lines</th></tr></thead><tbody><tr><th scope="row">Java</th><td>1,108</td></tr><tr><th scope="row">Python</th><td>668</td></tr><tr><th scope="row">JavaScript</th><td>655</td></tr><tr><th scope="row">CSS</th><td>372</td></tr><tr><th scope="row">HTML</th><td>73</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>2,876</td></tr></tfoot></table><p>First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data Counted 18 Dec 2026.</p></details><!-- source-stats:end -->
     <p class="hero-sub">Learn how a neural network learns, one multiplication at a time, with nothing more than school algebra and a calculator.</p>
     <p class="hero-actions"><a class="btn btn-light" href="book/howto.html">Start reading</a>
-      <a class="btn btn-line" href="playground.html">Open the live network</a></p>
+      <a class="btn btn-line" href="playground.html">Open the live network</a><a class="demo-jump" href="#demo">Watch the 30s loop ↓</a></p>
     <p class="hero-meta">Created by Brian Lukonsolo. First edition. Also available as a <a href="neural-network-course.pdf">PDF e-book</a>.</p>
   </div>
   <figure class="hero-net">
@@ -46,6 +46,12 @@
     <p class="hero-replay" hidden><button class="btn-text" type="button" id="hero-replay">Train it again</button></p>
   </figure>
 </section>
+<!-- project-demo:start --><figure class="site-demo" id="demo" data-project-demo><div class="site-demo-header"><p>30-SECOND RECORDED DEMO / LOOP</p><button class="site-demo-toggle" type="button" data-demo-toggle aria-controls="demo-animation" hidden>Play 30s loop ▶</button></div><div class="site-demo-media"><img id="demo-animation" data-demo-image src="site/poster.png" data-demo-gif="site/demo.gif" data-demo-poster="site/poster.png" width="840" height="716" alt="Neural Networks from Scratch recorded demonstration" decoding="async"></div><figcaption><span class="site-demo-caption">30-second browser playback of real 2-2-2 network calculations using the book’s worked-example and slower-rate presets. The browser computes each training run; the controls replay its epochs.</span><a class="site-demo-link" href="site/demo.gif">Open the full animation ↗</a></figcaption><span class="site-demo-status" role="status" aria-live="polite" data-demo-status></span></figure><!-- project-demo:end -->
+
+
+
+
+
 <section class="home-contents" id="contents"><h2>Contents</h2>
 <a class="crow fm" href="book/howto.html"><span class="ct">How to use this book</span><span class="cd">What you need, and how to read the maths</span></a>
 <div class="cpart" id="part1"><div class="cpart-head"><p class="cpart-label">Part I</p><h3>Getting started</h3><p class="cpart-blurb">What a neural network is, the names we give its parts, and how to run the program that this book is built around.</p></div><div class="cpart-list"><a class="crow" href="book/ch1.html"><span class="cn">1</span><span class="ct">The big picture</span><span class="cd">Neurons, weights, biases and layers</span></a><a class="crow" href="book/ch2.html"><span class="cn">2</span><span class="ct">Meet the program</span><span class="cd">Running it and reading its output</span></a></div></div>

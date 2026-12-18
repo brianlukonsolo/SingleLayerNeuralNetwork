@@ -1,0 +1,28 @@
+{
+  "displayname": "Single Layer Neural Network",
+  "total_code_lines": 2876,
+  "languages": [
+    {
+      "language": "Java",
+      "lines": 1108
+    },
+    {
+      "language": "Python",
+      "lines": 668
+    },
+    {
+      "language": "JavaScript",
+      "lines": 655
+    },
+    {
+      "language": "CSS",
+      "lines": 372
+    },
+    {
+      "language": "HTML",
+      "lines": 73
+    }
+  ],
+  "as_of": "2026-12-18",
+  "method_label": "First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data"
+}
